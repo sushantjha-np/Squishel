@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Squishel | World's Best Free Unlimited Image Compressor (No Size Limits)</title>
+<meta name="description" content="Squishel is the world's most secure, free, and unlimited image compressor. Compress PNG, JPG, and WebP images locally in your browser with zero quality loss. No file size limits, no server uploads. A product of SANKHA." />
+<meta name="keywords" content="free image compressor, unlimited image compressor, compress png, compress jpg, compress webp, browser image compressor, secure image optimizer, reduce image size without losing quality, Squishel, SANKHA, no server upload image compressor" />
+<meta name="author" content="SANKHA - A Technology Company" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href="https://squishel.com/" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://squishel.com/" />
+<meta property="og:title" content="Squishel | World's Best Free Unlimited Image Compressor" />
+<meta property="og:description" content="Compress PNG, JPG, and WebP images locally with zero quality loss. No file size limits, no server uploads. 100% private and secure. A product of SANKHA." />
+<meta property="og:image" content="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png?token=GHSAT0AAAAAAES4VBUTOGL2BUTG2BW36ZVU2YRE3DA" />
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content="https://squishel.com/" />
+<meta property="twitter:title" content="Squishel | World's Best Free Unlimited Image Compressor" />
+<meta property="twitter:description" content="Compress PNG, JPG, and WebP images locally with zero quality loss. No file size limits, no server uploads. 100% private and secure." />
+<meta property="twitter:image" content="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png?token=GHSAT0AAAAAAES4VBUTOGL2BUTG2BW36ZVU2YRE3DA" />
+
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-fav.png?token=GHSAT0AAAAAAES4VBUSM3REZAGLRBB2TZA22YREBZA" />
+
+<style>
+:root {
+  --primary-red: #dc2626;
+  --deep-red: #991b1b;
+  --saffron-red: #ea580c;
+  --red-tint: #fef2f2;
+  --red-border: #fecaca;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --success-bg: #ecfdf5;
+  --success-text: #065f46;
+  --radius: 16px;
+  --shadow-sm: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffffff 60%, #fff7ed 100%);
+  border-bottom: 1px solid var(--red-border);
+  text-align: center;
+  padding: 2.5rem 1.25rem 2.25rem;
+}
+.trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--red-tint);
+  color: var(--deep-red);
+  border: 1px solid var(--red-border);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  margin-bottom: 1rem;
+}
+.header-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+.header-logo {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(220, 38, 38, 0.18);
+  background: #ffffff;
+  padding: 6px;
+  border: 1px solid var(--red-border);
+}
+header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+}
+header p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Main Container & Interactive Card */
+.container { max-width: 1080px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.tool-card.dragover-active {
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+/* Dropzone */
+.dropzone {
+  border: 2px dashed var(--red-border);
+  background: linear-gradient(180deg, #fffafa 0%, var(--red-tint) 100%);
+  border-radius: 12px;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.dropzone:hover, .dropzone.dragover {
+  border-color: var(--primary-red);
+  background: #fee2e2;
+  transform: translateY(-2px);
+}
+.dropzone-icon {
+  width: 64px; height: 64px; margin: 0 auto 1rem;
+  background: #ffffff; color: var(--primary-red);
+  border: 1px solid var(--red-border); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.dropzone h2 { font-size: 1.4rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem; }
+.dropzone p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+.btn-primary {
+  background: var(--primary-red); color: #ffffff; border: none;
+  border-radius: 10px; padding: 0.85rem 1.75rem; font-size: 1rem;
+  font-weight: 800; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.28);
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+.btn-primary:hover { background: var(--deep-red); transform: translateY(-1px); }
+
+/* Initial Default Controls */
+.initial-settings {
+  margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;
+}
+.control-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.control-group label {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.88rem; font-weight: 700; color: var(--text-main);
+}
+.control-group label span { color: var(--primary-red); font-weight: 800; font-size: 0.85rem; }
+input[type="range"] { accent-color: var(--primary-red); cursor: pointer; width: 100%; }
+input[type="number"], select {
+  width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1;
+  border-radius: 8px; font-size: 0.9rem; color: var(--text-main);
+  background: #ffffff; outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+input[type="number"]:focus, select:focus {
+  border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+.init-target-row { display: flex; gap: 0.5rem; }
+.init-target-row input { flex: 1; }
+.init-target-row select { width: 80px; font-weight: 700; }
+
+/* Active Workspace Header & Actions */
+.workspace-topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem; padding-bottom: 1.2rem; margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+.workspace-status h2 {
+  font-size: 1.25rem; font-weight: 800; color: var(--text-main);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.spinner {
+  width: 20px; height: 20px; border: 2.5px solid var(--red-border);
+  border-top-color: var(--primary-red); border-radius: 50%;
+  animation: spin 0.75s linear infinite; display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.workspace-status p { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem; }
+.workspace-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+.btn-upload-more {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--red-tint); color: var(--primary-red);
+  border: 1.5px solid var(--red-border); border-radius: 9px;
+  padding: 0.6rem 1rem; font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: all 0.16s ease;
+}
+.btn-upload-more:hover { background: #fee2e2; border-color: var(--primary-red); }
+.btn-download-all {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--primary-red); color: #ffffff; border: none;
+  border-radius: 9px; padding: 0.65rem 1.2rem; font-size: 0.88rem;
+  font-weight: 800; cursor: pointer; box-shadow: 0 3px 10px rgba(220, 38, 38, 0.24);
+  transition: background 0.16s ease;
+}
+.btn-download-all:hover:not(:disabled) { background: var(--deep-red); }
+.btn-download-all:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-clear {
+  background: #ffffff; color: var(--text-muted); border: 1px solid #cbd5e1;
+  border-radius: 9px; padding: 0.6rem 1rem; font-size: 0.88rem;
+  font-weight: 700; cursor: pointer; transition: all 0.16s ease;
+}
+.btn-clear:hover { border-color: var(--primary-red); color: var(--primary-red); background: var(--red-tint); }
+
+/* File Cards List */
+.file-list { display: flex; flex-direction: column; gap: 0.9rem; }
+.file-item {
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 1rem; background: #ffffff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.file-item:hover { border-color: var(--red-border); box-shadow: var(--shadow-sm); }
+.file-main-row { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 1rem; }
+.file-thumb-wrap {
+  width: 60px; height: 60px; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--border); background: #f1f5f9;
+  cursor: pointer; flex-shrink: 0;
+}
+.file-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.file-info { min-width: 0; }
+.file-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.3rem; }
+.file-stem-text {
+  font-size: 0.96rem; font-weight: 800; color: var(--text-main);
+  max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.btn-ext-pill {
+  background: #f1f5f9; color: var(--text-main); border: 1px solid #cbd5e1;
+  border-radius: 6px; padding: 0.15rem 0.5rem; font-size: 0.78rem;
+  font-weight: 800; cursor: pointer; transition: all 0.15s ease;
+}
+.btn-ext-pill:hover { border-color: var(--primary-red); color: var(--primary-red); background: var(--red-tint); }
+.ext-select-native {
+  width: auto !important; padding: 0.15rem 0.4rem !important;
+  font-size: 0.8rem !important; font-weight: 800; height: 28px;
+}
+.btn-rename-pen {
+  background: transparent; border: none; color: var(--text-muted);
+  cursor: pointer; padding: 0.25rem; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.btn-rename-pen:hover { color: var(--primary-red); background: var(--red-tint); }
+.rename-inline-box { display: inline-flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.rename-inline-input {
+  padding: 0.3rem 0.6rem; font-size: 0.88rem; font-weight: 700;
+  border: 1.5px solid var(--primary-red); border-radius: 6px;
+  outline: none; width: 220px; max-width: 100%;
+}
+.btn-rename-save {
+  background: var(--primary-red); color: #ffffff; border: none;
+  border-radius: 6px; width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.ext-honesty-note {
+  font-size: 0.8rem; background: #fffbeb; color: #92400e;
+  border: 1px solid #fde68a; border-radius: 6px;
+  padding: 0.3rem 0.6rem; margin-bottom: 0.4rem; display: inline-block;
+}
+.ext-honesty-note a { color: var(--primary-red); font-weight: 800; text-decoration: underline; }
+.file-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-size: 0.84rem; color: var(--text-muted); }
+.savings-pill {
+  background: var(--success-bg); color: var(--success-text);
+  font-weight: 800; font-size: 0.78rem; padding: 0.15rem 0.6rem; border-radius: 999px;
+}
+.savings-pill.neutral { background: #f1f5f9; color: var(--text-muted); }
+.file-card-actions { display: flex; align-items: center; gap: 0.5rem; }
+.btn-preview {
+  display: inline-flex; align-items: center; gap: 0.4rem; height: 36px;
+  padding: 0 0.8rem; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #ffffff; color: var(--text-main); font-size: 0.84rem;
+  font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+}
+.btn-preview:hover { border-color: var(--primary-red); color: var(--primary-red); background: var(--red-tint); }
+.btn-gear {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #ffffff; color: var(--text-muted);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.16s ease;
+}
+.btn-gear:hover, .btn-gear.active { border-color: var(--primary-red); color: var(--primary-red); background: var(--red-tint); }
+.btn-gear svg { transition: transform 0.2s ease; }
+.btn-gear.active svg { transform: rotate(45deg); }
+.btn-download {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; padding: 0 1rem; border-radius: 8px;
+  background: var(--primary-red); color: #ffffff; text-decoration: none;
+  font-size: 0.84rem; font-weight: 800; transition: background 0.16s ease; white-space: nowrap;
+}
+.btn-download:hover { background: var(--deep-red); }
+.btn-remove-item {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid transparent;
+  background: transparent; color: var(--text-muted);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.15s ease;
+}
+.btn-remove-item:hover { background: var(--red-tint); color: var(--primary-red); border-color: var(--red-border); }
+
+/* Per-Image Settings Drawer */
+.item-settings-drawer {
+  margin-top: 0.8rem; padding: 0.8rem; background: #f8fafc;
+  border: 1px solid var(--border); border-radius: 10px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 1rem;
+}
+.mini-control { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.mini-control label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+.mini-control input[type="range"] { flex: 1; min-width: 60px; height: 4px; }
+.mini-q-badge { font-size: 0.78rem; font-weight: 800; color: var(--primary-red); min-width: 36px; text-align: right; }
+.mini-control select, .mini-control input[type="number"] {
+  padding: 0.3rem 0.5rem; font-size: 0.82rem; border-radius: 6px;
+  border: 1px solid #cbd5e1; height: 32px;
+}
+.mini-custom-width { width: 70px !important; flex-shrink: 0; }
+.target-size-group { display: flex; align-items: center; gap: 0.3rem; flex: 1; min-width: 0; }
+.target-size-input { width: 75px !important; flex: 1; min-width: 60px; }
+.target-unit-select { width: 65px !important; flex-shrink: 0; font-weight: 700; color: var(--text-main); }
+
+/* Bottom Subtle Upload-More Drop Strip */
+.bottom-upload-strip {
+  margin-top: 1.2rem; border: 1.5px dashed var(--red-border);
+  background: #fffafa; border-radius: 10px; padding: 0.85rem 1rem;
+  text-align: center; font-size: 0.88rem; color: var(--text-muted);
+  cursor: pointer; transition: all 0.18s ease;
+}
+.bottom-upload-strip:hover { border-color: var(--primary-red); background: var(--red-tint); color: var(--primary-red); }
+.bottom-upload-strip strong { color: var(--primary-red); }
+.hidden { display: none !important; }
+
+/* =====================================================================
+LIVE BEFORE & AFTER FULL-VIEWPORT IMAGE PREVIEW MODAL (MAX IMAGE SPACE)
+===================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  z-index: 1000;
+}
+.modal-backdrop.is-fullscreen {
+  padding: 0;
+  background: #0f172a;
+}
+.preview-modal-card {
+  background: #ffffff;
+  width: 98vw;
+  max-width: 1800px;
+  height: 96vh;
+  max-height: 96vh;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 0.55rem 0.85rem;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: border-radius 0.18s ease;
+}
+.modal-backdrop.is-fullscreen .preview-modal-card {
+  max-width: 100vw;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+  padding: 0.5rem 0.85rem;
+}
+.preview-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+  flex-shrink: 0;
+}
+.preview-modal-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+.preview-modal-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.preview-modal-brand-text {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.preview-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+/* View Mode Toggle (Side-by-Side vs Split Slider) */
+.preview-mode-switch {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.btn-mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.btn-mode-tab.active {
+  background: #ffffff;
+  color: var(--primary-red);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+/* Zoom Control Group */
+.zoom-control-bar {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.btn-zoom {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 0.5rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.14s ease;
+}
+.btn-zoom:hover {
+  background: #ffffff;
+  color: var(--primary-red);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.zoom-preset-select {
+  height: 28px !important;
+  width: auto !important;
+  min-width: 75px;
+  padding: 0 0.4rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 800;
+  color: var(--primary-red) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  cursor: pointer;
+}
+/* Full Screen Button */
+.btn-fullscreen {
+  height: 32px;
+  padding: 0 0.7rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.btn-fullscreen:hover,
+.btn-fullscreen.active {
+  border-color: var(--primary-red);
+  color: var(--primary-red);
+  background: var(--red-tint);
+}
+/* Checkerboard Preview Stage — MAXIMIZED */
+.preview-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background-color: #f1f5f9;
+  background-image:
+    linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+    linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.35rem;
+}
+/* Side-by-Side Before & After Grid */
+.side-by-side-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.compare-pane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: 8px;
+  padding: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+.compare-pane.can-pan { cursor: grab; }
+.compare-pane.can-pan:active { cursor: grabbing; }
+.pane-zoom-viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.compare-pane img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+  pointer-events: none;
+}
+.pane-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 3;
+}
+.pane-badge.after-badge {
+  background: rgba(153, 27, 27, 0.92);
+}
+/* Interactive Split-Slider Comparison View */
+.split-compare-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+}
+.split-img-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.split-img-frame.can-pan { cursor: grab; }
+.split-img-frame.can-pan:active { cursor: grabbing; }
+.split-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  pointer-events: none;
+}
+.split-layer img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  transform-origin: center center;
+  will-change: transform;
+  pointer-events: none;
+}
+.split-before-overlay { clip-path: inset(0 50% 0 0); }
+.split-divider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: var(--primary-red);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  z-index: 6;
+}
+.split-divider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--primary-red);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 900;
+  cursor: ew-resize;
+}
+.split-corner-label {
+  position: absolute;
+  top: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 4;
+}
+.split-corner-label.left { left: 10px; }
+.split-corner-label.right { right: 10px; background: rgba(153, 27, 27, 0.92); }
+
+/* Floating Action Buttons Below Preview Images */
+.preview-floating-actions {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  z-index: 8;
+}
+.preview-floating-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(203, 213, 225, 0.9);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(6px);
+}
+.preview-floating-btn:hover {
+  border-color: var(--primary-red);
+  color: var(--primary-red);
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+.preview-floating-btn.close-btn-float {
+  background: rgba(220, 38, 38, 0.95);
+  color: #ffffff;
+  border-color: rgba(153, 27, 27, 0.9);
+}
+.preview-floating-btn.close-btn-float:hover {
+  background: var(--deep-red);
+  color: #ffffff;
+}
+.preview-floating-btn.gear-btn-float {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--primary-red);
+  border-color: var(--primary-red);
+}
+.preview-floating-btn.gear-btn-float svg {
+  transition: transform 0.25s ease;
+}
+.preview-floating-btn.gear-btn-float:hover svg {
+  transform: rotate(60deg);
+}
+
+/* Collapsible Editing Options Panel Inside Preview Modal */
+.preview-controls-grid {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+.preview-ctrl-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+.preview-ctrl-box label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.preview-ctrl-box label span {
+  color: var(--primary-red);
+  font-weight: 800;
+}
+.preview-ctrl-box select,
+.preview-ctrl-box input[type="number"] {
+  padding: 0.35rem 0.55rem;
+  font-size: 0.84rem;
+  height: 32px;
+}
+.preview-quality-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.preview-quality-row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
+.preview-output-size {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--primary-red);
+  background: var(--red-tint);
+  border: 1px solid var(--red-border);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  min-width: 70px;
+  text-align: center;
+}
+.preview-dim-row {
+  display: flex;
+  gap: 0.4rem;
+}
+.preview-dim-row select { flex: 1; }
+.preview-dim-row input { width: 80px; }
+.preview-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.modal-card {
+  background: #ffffff;
+  max-width: 600px;
+  width: 100%;
+  max-height: 82vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-lg);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0 0.25rem;
+}
+.close-btn:hover { color: var(--primary-red); }
+
+/* SEO Value Highlights Section */
+.seo-section {
+  margin-top: 3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.seo-section h2 { color: var(--primary-red); font-size: 1.6rem; font-weight: 800; margin-bottom: 0.75rem; }
+.seo-lead { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.85rem; line-height: 1.7; }
+.highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+.highlight-card {
+  background: var(--red-tint);
+  border-top: 4px solid var(--primary-red);
+  border-radius: 12px;
+  padding: 1.4rem;
+}
+.highlight-card h3 { font-size: 1.05rem; color: var(--deep-red); margin-bottom: 0.5rem; font-weight: 800; }
+.highlight-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; }
+
+/* FAQ Accordion Section */
+.faq-section {
+  margin-top: 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.faq-section h2 { color: var(--primary-red); font-size: 1.5rem; font-weight: 800; margin-bottom: 1.25rem; }
+.faq-list { display: flex; flex-direction: column; gap: 0.9rem; }
+details.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+details.faq-item[open] { border-color: var(--primary-red); background: #fffafa; }
+details.faq-item summary {
+  padding: 1.1rem 1.3rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-main);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+details.faq-item summary::-webkit-details-marker { display: none; }
+details.faq-item summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-red);
+  line-height: 1;
+}
+details.faq-item[open] summary::after { content: "−"; color: var(--deep-red); }
+details.faq-item p { padding: 0 1.3rem 1.2rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+
+/* Footer & Brand Attribution */
+footer {
+  text-align: center;
+  padding: 3rem 1.25rem 4rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+}
+.squishel-brand-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(180deg, #fffafa 0%, var(--red-tint) 100%);
+  border: 1px solid var(--red-border);
+  padding: 1.2rem 2rem;
+  border-radius: 18px;
+  margin-bottom: 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+.squishel-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+.squishel-brand-link:hover { color: var(--primary-red); transform: translateY(-1px); }
+.squishel-brand-logo { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; flex-shrink: 0; }
+.squishel-brand-title { border-bottom: 2.5px solid var(--primary-red); padding-bottom: 2px; }
+.squishel-slogan {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--saffron-red);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.25px;
+}
+.squishel-slogan::before, .squishel-slogan::after {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--saffron-red);
+  opacity: 0.55;
+  border-radius: 2px;
+}
+.sankha-brand-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid var(--border);
+  padding: 1.05rem 1.85rem;
+  border-radius: 16px;
+  margin-bottom: 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+.sankha-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 1.02rem;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+.sankha-brand-link:hover { color: var(--primary-red); transform: translateY(-1px); }
+.sankha-brand-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.sankha-brand-title {
+  border-bottom: 2px solid var(--text-main);
+  padding-bottom: 1px;
+}
+.sankha-slogan {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.25px;
+}
+.sankha-slogan::before,
+.sankha-slogan::after {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--text-muted);
+  opacity: 0.55;
+  border-radius: 2px;
+}
+.product-of-line {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+.product-of-line strong {
+  color: var(--primary-red);
+  font-weight: 800;
+}
+.footer-links {
+  margin-top: 0.6rem;
+}
+.footer-links a {
+  color: var(--primary-red);
+  text-decoration: none;
+  margin: 0 0.75rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.footer-links a:hover { text-decoration: underline; }
+
+@media (max-width: 780px) {
+  .item-settings-drawer, .preview-controls-grid { grid-template-columns: 1fr; gap: 0.65rem; }
+  .side-by-side-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .file-main-row { grid-template-columns: 54px 1fr; }
+  .file-card-actions { grid-column: 1 / -1; justify-content: flex-end; padding-top: 0.5rem; border-top: 1px dashed var(--border); }
+  .tool-card, .seo-section, .faq-section { padding: 1.4rem; }
+  .preview-modal-card { width: 99vw; height: 97vh; max-height: 97vh; padding: 0.45rem 0.55rem; }
+  .preview-modal-logo { width: 28px; height: 28px; }
+  .preview-modal-brand-text { font-size: 0.85rem; }
+  .preview-floating-btn { width: 32px; height: 32px; }
+  .header-logo { width: 72px; height: 72px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="trust-pill">🔒 World's Most Secure • 100% Private Browser Processing • Zero Server Uploads</div>
+  <div class="header-logo-wrap">
+    <img class="header-logo" src="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png?token=GHSAT0AAAAAAES4VBUTOGL2BUTG2BW36ZVU2YRE3DA" alt="Squishel Logo" onerror="this.style.display='none'" />
+  </div>
+  <h1>Squishel</h1>
+  <p>The world's best free, unlimited quota &amp; size image compressor. Achieve TinyPNG-grade perceptual compression with zero quality loss, entirely in your browser. No file size limits. No server uploads.</p>
+</header>
+
+<main class="container">
+  <section class="tool-card" id="toolCard" aria-label="Squishel Image Compressor Workspace">
+    <input type="file" id="fileInput" accept="image/*" multiple class="hidden" />
+    
+    <div id="uploadSection">
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload multiple images by clicking or dragging and dropping">
+        <div class="dropzone-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <h2>Drop Your Images Here</h2>
+        <p>Select one or multiple JPG, PNG &amp; WebP files • Smart Perceptual Engine • Unlimited lifetime usage</p>
+        <button type="button" class="btn-primary" id="selectBtn">Select Images to Compress</button>
+      </div>
+      
+      <div class="initial-settings">
+        <div class="control-group">
+          <label for="defaultQualityRange">Smart Quality <span id="defaultQualityValue">85% (Best Size/Quality Ratio)</span></label>
+          <input type="range" id="defaultQualityRange" min="5" max="100" value="85" />
+        </div>
+        <div class="control-group">
+          <label for="defaultTargetSizeInput">Targeted Size <span>Optional</span></label>
+          <div class="init-target-row">
+            <input type="number" id="defaultTargetSizeInput" placeholder="e.g. 200" step="any" min="1" />
+            <select id="defaultTargetUnitSelect" aria-label="Default target size unit">
+              <option value="KB" selected>KB</option>
+              <option value="MB">MB</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="defaultMaxWidthInput">Max Width (px) <span>Optional</span></label>
+          <input type="number" id="defaultMaxWidthInput" placeholder="Original size (e.g. 1920)" min="50" max="20000" />
+        </div>
+      </div>
+    </div>
+
+    <div id="workspaceSection" class="hidden">
+      <div class="workspace-topbar">
+        <div class="workspace-status">
+          <h2 id="workspaceTitle">
+            <span class="spinner" id="processingSpinner"></span>
+            <span id="workspaceHeadingText">Processing Images...</span>
+          </h2>
+          <p id="workspaceSubtext">All processing runs 100% locally in your browser. Zero server uploads.</p>
+        </div>
+        <div class="workspace-actions">
+          <button type="button" class="btn-upload-more" id="uploadMoreBtn" title="Upload more images to compress">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Upload More
+          </button>
+          <button type="button" class="btn-download-all" id="downloadAllBtn" title="Download all compressed images">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download All
+          </button>
+          <button type="button" class="btn-clear" id="clearBtn" title="Clear all images and return to upload screen">Clear All</button>
+        </div>
+      </div>
+      <div id="fileList" class="file-list"></div>
+      <div class="bottom-upload-strip" id="bottomUploadStrip">
+        + Drag &amp; drop more images here or <strong>click to Upload More</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="seo-section" aria-labelledby="why-squishel-heading">
+    <h2 id="why-squishel-heading">Why Squishel is the World's Best Free Image Compressor</h2>
+    <p class="seo-lead">
+      Squishel is engineered for professionals who demand perfection. Whether you are optimizing website Core Web Vitals, shrinking high-resolution photography portfolios, or bypassing strict KB/MB upload limits on portals, Squishel delivers sharp, artifact-free results. As the <strong>most secure image compression tool in the world</strong>, your files are processed 100% locally in your browser. Zero server uploads mean absolute privacy.
+    </p>
+    <div class="highlights-grid">
+      <article class="highlight-card">
+        <h3>🏆 Unmatched Quality Preservation</h3>
+        <p>Our advanced perceptual quantization engine analyzes every pixel to find the absolute lowest file size while maintaining maximum original visual quality. It mimics TinyPNG-grade smart compression for PNG, JPEG, and WebP formats.</p>
+      </article>
+      <article class="highlight-card">
+        <h3>♾️ Truly Free & Unlimited</h3>
+        <p>No quotas, no daily limits, and no maximum file size restrictions. Compress 1 image or 1,000 images simultaneously. Squishel is completely free forever, powered by your device's local processing power.</p>
+      </article>
+      <article class="highlight-card">
+        <h3>🔒 The World's Most Secure Tool</h3>
+        <p>Your privacy is non-negotiable. Unlike other online compressors, Squishel never uploads, stores, or transmits your images to any external server. All processing happens securely within your browser's memory and is instantly wiped when you close the tab.</p>
+      </article>
+      <article class="highlight-card">
+        <h3>🔍 Live Before & After Zoom Preview</h3>
+        <p>Verify the quality yourself. Use our interactive split-slider or side-by-side comparison with up to 400% synchronized zoom. Inspect every detail in full-screen mode before you download.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions (FAQs)</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>How does Squishel compress images without losing quality?</summary>
+        <p>Squishel utilizes an advanced, browser-native perceptual compression engine. For PNGs, it applies smart color quantization and optional dithering to reduce file size by up to 80% while preserving alpha transparency. For JPEGs and WebPs, it uses optimized encoding matrices that discard imperceptible visual data, ensuring the lowest possible file size with maximum original quality retention.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Squishel really free with no file size limits?</summary>
+        <p>Yes. Squishel is 100% free with unlimited quota and no file size limits. Because the compression happens locally on your device using Web APIs, there are no server bandwidth costs for us to pass on to you.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is my data safe? Does Squishel upload my images to a server?</summary>
+        <p>Absolutely not. Squishel is the most secure image compressor in the world. Your images never leave your device. There are zero server uploads, zero cloud storage, and zero data transmission. Your files exist only in your browser's temporary memory and are permanently deleted the moment you close or refresh the page.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I set a specific target file size (e.g., under 200KB)?</summary>
+        <p>Yes! Squishel features a unique "Targeted Size" solver. You can specify an exact KB or MB limit for any image, and our algorithm will automatically find the highest possible quality setting that fits your exact size requirement.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="squishel-brand-box">
+    <a class="squishel-brand-link" href="/" target="_blank" rel="noopener noreferrer">
+      <img class="squishel-brand-logo" src="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png?token=GHSAT0AAAAAAES4VBUTOGL2BUTG2BW36ZVU2YRE3DA" alt="Squishel Logo" onerror="this.style.display='none'" />
+      <span class="squishel-brand-title">Squishel</span>
+    </a>
+    <div class="squishel-slogan">"The World's Most Secure, Free & Unlimited Image Compressor"</div>
+  </div>
+  <div class="sankha-brand-box">
+    <a class="sankha-brand-link" href="https://sankha.jhasushant.com.np" target="_blank" rel="noopener noreferrer">
+      <img class="sankha-brand-logo" src="https://raw.githubusercontent.com/sushantjha-np/SANKHA/refs/heads/main/Sankha-Icon.png" alt="SANKHA - A Technology Company Logo" onerror="this.style.display='none'" />
+      <span class="sankha-brand-title">SANKHA - A Technology Company</span>
+    </a>
+    <div class="sankha-slogan">&ldquo;Innovating with the peaceful vibrations of SANKHA&rdquo;</div>
+  </div>
+  <div class="product-of-line">
+    <strong>Squishel</strong> is a proud product of <strong>SANKHA - A Technology Company</strong>
+  </div>
+  <p>&copy; <span id="year"></span> Squishel by SANKHA. 100% Client-Side Processing & Zero Server Uploads.</p>
+  <div class="footer-links">
+    <a href="#privacy" onclick="openModal('privacy'); return false;">Privacy Policy</a>
+    <a href="#terms" onclick="openModal('terms'); return false;">Terms of Use</a>
+  </div>
+</footer>
+
+<!-- Live Before & After Full-Screen Image Preview Modal -->
+<div id="previewModal" class="modal-backdrop hidden" onclick="closePreviewModal(event)">
+  <div class="preview-modal-card" onclick="event.stopPropagation()">
+    <div class="preview-modal-header">
+      <div class="preview-modal-logo-wrap">
+        <img class="preview-modal-logo" src="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png?token=GHSAT0AAAAAAES4VBUTOGL2BUTG2BW36ZVU2YRE3DA" alt="Squishel" onerror="this.style.display='none'" />
+        <span class="preview-modal-brand-text">Squishel Preview</span>
+      </div>
+      <div class="preview-header-tools">
+        <div class="preview-mode-switch" role="tablist" aria-label="Before and After preview mode">
+          <button type="button" class="btn-mode-tab active" id="modeSideBySideBtn" data-preview-mode="side-by-side">Before &amp; After</button>
+          <button type="button" class="btn-mode-tab" id="modeSplitSliderBtn" data-preview-mode="split">Split Slider</button>
+        </div>
+        <div class="zoom-control-bar" aria-label="Image zoom controls">
+          <button type="button" class="btn-zoom" id="zoomOutBtn" title="Zoom Out (-)" aria-label="Zoom Out">&minus;</button>
+          <select class="zoom-preset-select" id="zoomPresetSelect" aria-label="Zoom level">
+            <option value="1" selected>Fit (100%)</option>
+            <option value="0.5">50%</option>
+            <option value="0.75">75%</option>
+            <option value="1.25">125%</option>
+            <option value="1.5">150%</option>
+            <option value="2">200%</option>
+            <option value="3">300%</option>
+            <option value="4">400%</option>
+          </select>
+          <button type="button" class="btn-zoom" id="zoomInBtn" title="Zoom In (+)" aria-label="Zoom In">+</button>
+          <button type="button" class="btn-zoom" id="zoomResetBtn" title="Reset Zoom to Fit" style="font-size: 0.72rem; font-weight: 700;">Reset</button>
+        </div>
+        <button type="button" class="btn-fullscreen" id="fullscreenToggleBtn" title="Toggle Full Screen Preview">
+          <svg id="fullscreenExpandIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <svg id="fullscreenCompressIcon" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span id="fullscreenBtnLabel">Full Screen</span>
+        </button>
+        <button type="button" class="close-btn" aria-label="Close preview" onclick="closePreviewModal()">&times;</button>
+      </div>
+    </div>
+    
+    <div class="preview-stage" id="previewStage">
+      <div class="side-by-side-grid" id="sideBySideView">
+        <div class="compare-pane" id="beforePane">
+          <div class="pane-badge"><span>BEFORE (Original)</span><span id="beforePaneMeta">—</span></div>
+          <div class="pane-zoom-viewport"><img id="previewBeforeImg" src="" alt="Original image before compression" /></div>
+        </div>
+        <div class="compare-pane" id="afterPane">
+          <div class="pane-badge after-badge"><span id="afterPaneTitle">AFTER (Compressed)</span><span id="afterPaneMeta">—</span></div>
+          <div class="pane-zoom-viewport"><img id="previewAfterImg" src="" alt="Compressed image after optimization" /></div>
+        </div>
+      </div>
+      <div class="split-compare-wrap hidden" id="splitSliderView">
+        <div class="split-img-frame" id="splitImgFrame">
+          <div class="split-layer"><img id="splitAfterImg" src="" alt="After compressed" /></div>
+          <div class="split-layer split-before-overlay" id="splitBeforeOverlay"><img id="splitBeforeImg" src="" alt="Before original" /></div>
+          <span class="split-corner-label left" id="splitLeftLabel">BEFORE</span>
+          <span class="split-corner-label right" id="splitRightLabel">AFTER</span>
+          <div class="split-divider-line" id="splitDividerLine">
+            <div class="split-divider-handle" title="Drag left or right to compare">&harr;</div>
+          </div>
+        </div>
+      </div>
+      <!-- Floating Action Buttons Below Previewed Images -->
+      <div class="preview-floating-actions">
+        <button type="button" class="preview-floating-btn gear-btn-float hidden" id="previewFloatingGearBtn" title="Show editing options">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button type="button" class="preview-floating-btn close-btn-float" id="previewFloatingCloseBtn" title="Hide options & minimize">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-controls-grid" id="previewControlsGrid">
+      <div class="preview-ctrl-box">
+        <label for="pmQuality">Quality <span id="pmQualityVal">85%</span></label>
+        <div class="preview-quality-row">
+          <input type="range" id="pmQuality" min="5" max="100" value="85" />
+          <span class="preview-output-size" id="pmOutputSize" title="Current output file size">— KB</span>
+        </div>
+      </div>
+      <div class="preview-ctrl-box">
+        <label for="pmTargetSize">Targeted Size <span>Optional</span></label>
+        <div class="target-size-group">
+          <input type="number" id="pmTargetSize" class="target-size-input" placeholder="Optional" step="any" min="1" />
+          <select id="pmTargetUnit" class="target-unit-select" aria-label="Preview target unit">
+            <option value="KB">KB</option>
+            <option value="MB">MB</option>
+          </select>
+        </div>
+      </div>
+      <div class="preview-ctrl-box">
+        <label for="pmDimensions">Dimensions</label>
+        <div class="preview-dim-row">
+          <select id="pmDimensions">
+            <option value="original">Original</option>
+            <option value="75">75% Scale</option>
+            <option value="50">50% Scale</option>
+            <option value="1920">Max 1920px</option>
+            <option value="1280">Max 1280px</option>
+            <option value="800">Max 800px</option>
+            <option value="custom">Custom px</option>
+          </select>
+          <input type="number" id="pmCustomWidth" class="hidden" placeholder="Width" min="10" max="20000" />
+        </div>
+      </div>
+    </div>
+    <div class="preview-modal-footer">
+      <span id="previewModalNote" style="font-size: 0.78rem; color: var(--text-muted);"></span>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <button type="button" class="btn-clear" onclick="closePreviewModal()">Close</button>
+        <a id="previewModalDownload" class="btn-download" href="#" download="">Download Image</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Privacy & Terms Modal -->
+<div id="policyModal" class="modal-backdrop hidden" onclick="closeModal(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modalTitle">Squishel Privacy Policy</h3>
+      <button class="close-btn" aria-label="Close modal" onclick="document.getElementById('policyModal').classList.add('hidden')">&times;</button>
+    </div>
+    <div id="modalBody" style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;"></div>
+  </div>
+</div>
+
+<script>
+const toolCard = document.getElementById("toolCard");
+const uploadSection = document.getElementById("uploadSection");
+const workspaceSection = document.getElementById("workspaceSection");
+const dropzone = document.getElementById("dropzone");
+const fileInput = document.getElementById("fileInput");
+const selectBtn = document.getElementById("selectBtn");
+const uploadMoreBtn = document.getElementById("uploadMoreBtn");
+const bottomUploadStrip = document.getElementById("bottomUploadStrip");
+const downloadAllBtn = document.getElementById("downloadAllBtn");
+const clearBtn = document.getElementById("clearBtn");
+const defaultQualityRange = document.getElementById("defaultQualityRange");
+const defaultQualityValue = document.getElementById("defaultQualityValue");
+const defaultTargetSizeInput = document.getElementById("defaultTargetSizeInput");
+const defaultTargetUnitSelect = document.getElementById("defaultTargetUnitSelect");
+const defaultMaxWidthInput = document.getElementById("defaultMaxWidthInput");
+const processingSpinner = document.getElementById("processingSpinner");
+const workspaceHeadingText = document.getElementById("workspaceHeadingText");
+const workspaceSubtext = document.getElementById("workspaceSubtext");
+const fileList = document.getElementById("fileList");
+
+const previewModal = document.getElementById("previewModal");
+const modeSideBySideBtn = document.getElementById("modeSideBySideBtn");
+const modeSplitSliderBtn = document.getElementById("modeSplitSliderBtn");
+const zoomOutBtn = document.getElementById("zoomOutBtn");
+const zoomPresetSelect = document.getElementById("zoomPresetSelect");
+const zoomInBtn = document.getElementById("zoomInBtn");
+const zoomResetBtn = document.getElementById("zoomResetBtn");
+const previewControlsGrid = document.getElementById("previewControlsGrid");
+const fullscreenToggleBtn = document.getElementById("fullscreenToggleBtn");
+const fullscreenExpandIcon = document.getElementById("fullscreenExpandIcon");
+const fullscreenCompressIcon = document.getElementById("fullscreenCompressIcon");
+const fullscreenBtnLabel = document.getElementById("fullscreenBtnLabel");
+const previewStage = document.getElementById("previewStage");
+const sideBySideView = document.getElementById("sideBySideView");
+const beforePane = document.getElementById("beforePane");
+const afterPane = document.getElementById("afterPane");
+const beforePaneMeta = document.getElementById("beforePaneMeta");
+const afterPaneTitle = document.getElementById("afterPaneTitle");
+const afterPaneMeta = document.getElementById("afterPaneMeta");
+const previewBeforeImg = document.getElementById("previewBeforeImg");
+const previewAfterImg = document.getElementById("previewAfterImg");
+const splitSliderView = document.getElementById("splitSliderView");
+const splitImgFrame = document.getElementById("splitImgFrame");
+const splitBeforeOverlay = document.getElementById("splitBeforeOverlay");
+const splitBeforeImg = document.getElementById("splitBeforeImg");
+const splitAfterImg = document.getElementById("splitAfterImg");
+const splitLeftLabel = document.getElementById("splitLeftLabel");
+const splitRightLabel = document.getElementById("splitRightLabel");
+const splitDividerLine = document.getElementById("splitDividerLine");
+const pmQuality = document.getElementById("pmQuality");
+const pmQualityVal = document.getElementById("pmQualityVal");
+const pmOutputSize = document.getElementById("pmOutputSize");
+const pmTargetSize = document.getElementById("pmTargetSize");
+const pmTargetUnit = document.getElementById("pmTargetUnit");
+const pmDimensions = document.getElementById("pmDimensions");
+const pmCustomWidth = document.getElementById("pmCustomWidth");
+const previewModalNote = document.getElementById("previewModalNote");
+const previewModalDownload = document.getElementById("previewModalDownload");
+const previewFloatingCloseBtn = document.getElementById("previewFloatingCloseBtn");
+const previewFloatingGearBtn = document.getElementById("previewFloatingGearBtn");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+const EXTENSION_OPTIONS = ["jpg", "jpeg", "png", "webp", "gif", "bmp", "avif", "ico", "tiff", "svg"];
+const CONVERTIBLE_MIME_MAP = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
+let imageItems = [];
+let idCounter = 0;
+let activePreviewId = null;
+let previewMode = "side-by-side";
+let isFullScreen = false;
+let previewSettingsOpen = true;
+let splitPercent = 50;
+let previewZoom = 1;
+let panX = 0, panY = 0;
+const nextTick = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+function normalizeExt(ext) {
+  const lower = String(ext || "").toLowerCase().replace(/^\./, "");
+  return lower === "jpeg" ? "jpg" : lower;
+}
+
+defaultQualityRange.addEventListener("input", () => {
+  const val = parseInt(defaultQualityRange.value, 10);
+  defaultQualityValue.textContent = val >= 80 && val <= 90 ? `${val}% (Best Size/Quality Ratio)` : `${val}%`;
+});
+
+function openFilePicker() {
+  fileInput.value = "";
+  fileInput.click();
+}
+
+selectBtn.addEventListener("click", (e) => { e.stopPropagation(); openFilePicker(); });
+uploadMoreBtn.addEventListener("click", openFilePicker);
+bottomUploadStrip.addEventListener("click", openFilePicker);
+dropzone.addEventListener("click", openFilePicker);
+dropzone.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFilePicker(); }
+});
+
+["dragenter", "dragover"].forEach((evt) => {
+  toolCard.addEventListener(evt, (e) => {
+    e.preventDefault();
+    dropzone.classList.add("dragover");
+    toolCard.classList.add("dragover-active");
+  });
+});
+["dragleave", "drop"].forEach((evt) => {
+  toolCard.addEventListener(evt, (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+    toolCard.classList.remove("dragover-active");
+  });
+});
+
+toolCard.addEventListener("drop", (e) => {
+  const files = Array.from(e.dataTransfer.files).filter((f) => isLikelyImage(f));
+  if (files.length) addFiles(files);
+});
+fileInput.addEventListener("change", (e) => {
+  const files = Array.from(e.target.files || []);
+  if (files.length) addFiles(files);
+});
+
+function isLikelyImage(file) {
+  if (file.type && file.type.startsWith("image/")) return true;
+  return /\.(jpe?g|png|webp|gif|bmp|avif|ico|tiff?|svg)$/i.test(file.name || "");
+}
+
+clearBtn.addEventListener("click", () => {
+  imageItems.forEach((item) => {
+    if (item.url) URL.revokeObjectURL(item.url);
+    if (item.origUrl) URL.revokeObjectURL(item.origUrl);
+  });
+  imageItems = [];
+  fileList.innerHTML = "";
+  closePreviewModal();
+  workspaceSection.classList.add("hidden");
+  uploadSection.classList.remove("hidden");
+});
+
+function removeSingleItem(itemId) {
+  const idx = imageItems.findIndex((x) => x.id === itemId);
+  if (idx === -1) return;
+  const [removed] = imageItems.splice(idx, 1);
+  if (removed) {
+    if (removed.url) URL.revokeObjectURL(removed.url);
+    if (removed.origUrl) URL.revokeObjectURL(removed.origUrl);
+  }
+  if (activePreviewId === itemId) closePreviewModal();
+  const card = document.getElementById(`card-${itemId}`);
+  if (card) card.remove();
+  if (imageItems.length === 0) {
+    workspaceSection.classList.add("hidden");
+    uploadSection.classList.remove("hidden");
+  } else {
+    updateSummary(false);
+  }
+}
+
+downloadAllBtn.addEventListener("click", async () => {
+  const readyItems = imageItems.filter((item) => item.blob);
+  if (!readyItems.length) return;
+  if (readyItems.length === 1) {
+    const a = document.createElement("a");
+    a.href = readyItems[0].url;
+    a.download = readyItems[0].filename;
+    a.click();
+    return;
+  }
+  downloadAllBtn.disabled = true;
+  const originalBtnHTML = downloadAllBtn.innerHTML;
+  downloadAllBtn.textContent = "Bundling ZIP...";
+  try {
+    const zipBlob = await buildZipArchive(readyItems);
+    const zipUrl = URL.createObjectURL(zipBlob);
+    const a = document.createElement("a");
+    a.href = zipUrl;
+    a.download = "squishel-compressed-images.zip";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(zipUrl), 10000);
+  } finally {
+    downloadAllBtn.disabled = false;
+    downloadAllBtn.innerHTML = originalBtnHTML;
+  }
+});
+
+function addFiles(files) {
+  uploadSection.classList.add("hidden");
+  workspaceSection.classList.remove("hidden");
+  const initQuality = parseInt(defaultQualityRange.value, 10);
+  const initTargetVal = defaultTargetSizeInput.value.trim();
+  const initTargetUnit = defaultTargetUnitSelect.value;
+  const initMaxW = parseInt(defaultMaxWidthInput.value, 10);
+  let initialSizeMode = "original";
+  let initialCustomWidth = "";
+  if (initMaxW && initMaxW > 0) {
+    initialSizeMode = "custom";
+    initialCustomWidth = String(initMaxW);
+  }
+  const newItems = files.map((file) => {
+    const origStem = file.name.replace(/\.[^/.]+$/, "");
+    return {
+      id: ++idCounter, file, origUrl: URL.createObjectURL(file), origWidth: 0, origHeight: 0,
+      quality: initQuality, format: "original", sizeMode: initialSizeMode, customWidth: initialCustomWidth,
+      targetSizeValue: initTargetVal, targetSizeUnit: initTargetUnit, settingsOpen: true,
+      renaming: false, editingExt: false, customBaseName: `${origStem}-squishel`,
+      actualExt: "", displayExt: "", extConversionInfo: "", filename: "", blob: null, url: null,
+      width: 0, height: 0, note: "", error: null, isCompressing: false, pendingRecompress: false
+    };
+  });
+  imageItems = [...imageItems, ...newItems];
+  setProcessingState(true, `Processing ${newItems.length} image(s)...`);
+  newItems.reduce((chain, item, index) => {
+    return chain.then(async () => {
+      workspaceHeadingText.textContent = `Processing ${index + 1} of ${newItems.length}...`;
+      await nextTick();
+      await compressItem(item);
+      appendFileCard(item);
+      updateSummary(true);
+    });
+  }, Promise.resolve()).then(() => { setProcessingState(false); });
+}
+
+function setProcessingState(isProcessing, labelText = "") {
+  if (isProcessing) {
+    processingSpinner.classList.remove("hidden");
+    if (labelText) workspaceHeadingText.textContent = labelText;
+    downloadAllBtn.disabled = true;
+  } else {
+    processingSpinner.classList.add("hidden");
+    downloadAllBtn.disabled = false;
+    updateSummary(false);
+  }
+}
+
+function canvasToBlobAsync(canvas, mimeType, quality) {
+  return new Promise((resolve) => {
+    try { canvas.toBlob((blob) => resolve(blob), mimeType, quality); }
+    catch (e) { resolve(null); }
+  });
+}
+
+async function decodeImageSource(file) {
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(file);
+      if (bitmap.width > 0 && bitmap.height > 0) {
+        return { source: bitmap, width: bitmap.width, height: bitmap.height, cleanup: () => { if (typeof bitmap.close === "function") bitmap.close(); } };
+      }
+      if (typeof bitmap.close === "function") bitmap.close();
+    } catch (bitmapErr) {}
+  }
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("UNSUPPORTED_FORMAT"));
+      el.src = objectUrl;
+    });
+    const w = img.naturalWidth || img.width || 800;
+    const h = img.naturalHeight || img.height || 600;
+    return { source: img, width: w, height: h, cleanup: () => URL.revokeObjectURL(objectUrl) };
+  } catch (imgErr) {
+    URL.revokeObjectURL(objectUrl);
+    throw new Error("UNSUPPORTED_FORMAT");
+  }
+}
+
+function fitWithinMaxPixels(width, height, maxPixels) {
+  const area = width * height;
+  if (area <= maxPixels) return { width, height, scaled: false };
+  const ratio = Math.sqrt(maxPixels / area);
+  return { width: Math.max(1, Math.floor(width * ratio)), height: Math.max(1, Math.floor(height * ratio)), scaled: true };
+}
+
+function getTargetBytes(item) {
+  const val = parseFloat(item.targetSizeValue);
+  if (!val || isNaN(val) || val <= 0) return null;
+  const multiplier = item.targetSizeUnit === "MB" ? 1024 * 1024 : 1024;
+  return Math.max(512, Math.round(val * multiplier));
+}
+
+function formatTargetLabel(item) { return `${item.targetSizeValue} ${item.targetSizeUnit}`; }
+
+async function compressItem(item) {
+  let decoded = null;
+  try { decoded = await decodeImageSource(item.file); }
+  catch (decodeErr) {
+    const extLabel = (item.file.name.split(".").pop() || "file").toUpperCase();
+    item.error = `Browser cannot decode ${extLabel} format. Convert to JPG, PNG, or WebP first.`;
+    return;
+  }
+  try {
+    const origWidth = decoded.width, origHeight = decoded.height;
+    item.origWidth = origWidth; item.origHeight = origHeight;
+    let width = origWidth, height = origHeight;
+    if (item.sizeMode === "75") { width = Math.max(1, Math.round(width * 0.75)); height = Math.max(1, Math.round(height * 0.75)); }
+    else if (item.sizeMode === "50") { width = Math.max(1, Math.round(width * 0.5)); height = Math.max(1, Math.round(height * 0.5)); }
+    else if (item.sizeMode === "1920" && width > 1920) { height = Math.round(height * (1920 / width)); width = 1920; }
+    else if (item.sizeMode === "1280" && width > 1280) { height = Math.round(height * (1280 / width)); width = 1280; }
+    else if (item.sizeMode === "800" && width > 800) { height = Math.round(height * (800 / width)); width = 800; }
+    else if (item.sizeMode === "custom") {
+      const targetW = parseInt(item.customWidth, 10);
+      if (targetW && targetW > 0 && width !== targetW) { height = Math.max(1, Math.round(height * (targetW / width))); width = targetW; }
+    }
+    let targetType = item.format;
+    if (targetType === "original") {
+      if (item.file.type === "image/png" || item.file.type === "image/webp" || item.file.type === "image/jpeg") targetType = item.file.type;
+      else targetType = "image/jpeg";
+    }
+    const targetBytes = getTargetBytes(item);
+    const pixelBudgets = [width * height, 16777216, 8294400, 4194304];
+    const tryPixelBudget = async (budgetIdx) => {
+      if (budgetIdx >= pixelBudgets.length) return null;
+      const fitted = fitWithinMaxPixels(width, height, pixelBudgets[budgetIdx]);
+      if (budgetIdx > 0 && !fitted.scaled) return tryPixelBudget(budgetIdx + 1);
+      const attempt = targetBytes
+        ? await encodeToTargetSize(decoded.source, fitted.width, fitted.height, targetType, item, targetBytes)
+        : await renderAndEncodeTinyStyle(decoded.source, fitted.width, fitted.height, targetType, item.quality);
+      if (attempt && attempt.blob) return { blob: attempt.blob, note: attempt.note || "", usedWidth: attempt.usedWidth || fitted.width, usedHeight: attempt.usedHeight || fitted.height, autoFitted: fitted.scaled };
+      return tryPixelBudget(budgetIdx + 1);
+    };
+    const encoded = await tryPixelBudget(0);
+    if (!encoded) { item.error = "Could not encode this image. Try selecting smaller Dimensions via the gear icon."; return; }
+    let finalBlob = encoded.blob, usedWidth = encoded.usedWidth, usedHeight = encoded.usedHeight;
+    item.note = encoded.note;
+    const isSameFormatAndNotUpscaled = targetType === item.file.type && usedWidth <= origWidth && usedHeight <= origHeight;
+    if (!targetBytes && isSameFormatAndNotUpscaled && finalBlob.size >= item.file.size) {
+      finalBlob = item.file; usedWidth = origWidth; usedHeight = origHeight; item.note = "Already at peak optimization";
+    } else if (encoded.autoFitted && !item.note) {
+      item.note = `Auto-fitted to ${usedWidth}×${usedHeight}px for memory`;
+    }
+    const oldUrl = item.url;
+    const encodedExt = targetType.split("/")[1].replace("jpeg", "jpg");
+    item.actualExt = encodedExt;
+    if (!item.displayExt) item.displayExt = encodedExt;
+    item.filename = `${item.customBaseName}.${item.displayExt}`;
+    item.blob = finalBlob; item.url = URL.createObjectURL(finalBlob);
+    item.width = usedWidth; item.height = usedHeight; item.error = null;
+    if (oldUrl) setTimeout(() => URL.revokeObjectURL(oldUrl), 2500);
+  } finally { if (decoded) decoded.cleanup(); }
+}
+
+function drawSourceToCanvas(source, width, height, targetType) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width; canvas.height = height;
+  const ctx = canvas.getContext("2d", { willReadFrequently: targetType === "image/png" });
+  if (!ctx) return null;
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  if (targetType === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, width, height); }
+  ctx.drawImage(source, 0, 0, width, height);
+  return { canvas, ctx };
+}
+
+async function renderAndEncodeTinyStyle(source, width, height, targetType, qualityPercent) {
+  const surface = drawSourceToCanvas(source, width, height, targetType);
+  if (!surface) return null;
+  const { canvas, ctx } = surface;
+  try {
+    if (targetType === "image/png") return await compressPngTinyStyle(canvas, ctx, qualityPercent);
+    const normalizedQ = Math.min(100, Math.max(5, qualityPercent));
+    const perceptualQ = normalizedQ >= 98 ? 0.98 : Math.min(0.96, Math.max(0.05, (normalizedQ / 100) * 0.96));
+    const blob = await canvasToBlobAsync(canvas, targetType, perceptualQ);
+    return blob ? { blob, note: "", usedWidth: width, usedHeight: height } : null;
+  } finally { canvas.width = 0; canvas.height = 0; }
+}
+
+async function encodeToTargetSize(source, width, height, targetType, item, targetBytes) {
+  const targetLabel = formatTargetLabel(item);
+  const initial = await renderAndEncodeTinyStyle(source, width, height, targetType, item.quality);
+  if (initial && initial.blob && initial.blob.size <= targetBytes) {
+    return { blob: initial.blob, note: `Target ≤ ${targetLabel} met`, usedWidth: width, usedHeight: height };
+  }
+  if (targetType === "image/jpeg" || targetType === "image/webp") {
+    const surface = drawSourceToCanvas(source, width, height, targetType);
+    if (!surface) return null;
+    const { canvas } = surface;
+    try {
+      const maxQ = Math.min(0.98, Math.max(0.1, item.quality / 100));
+      const minQ = 0.05;
+      const minBlob = await canvasToBlobAsync(canvas, targetType, minQ);
+      if (minBlob && minBlob.size <= targetBytes) {
+        const binarySearchQuality = async (iter, low, high, bestBlob, bestQ) => {
+          if (iter >= 6 || high - low < 0.015) return { blob: bestBlob, q: bestQ };
+          const mid = (low + high) / 2;
+          const cand = await canvasToBlobAsync(canvas, targetType, mid);
+          if (cand && cand.size <= targetBytes) return binarySearchQuality(iter + 1, mid, high, cand, mid);
+          return binarySearchQuality(iter + 1, low, mid, bestBlob, bestQ);
+        };
+        const found = await binarySearchQuality(0, minQ, maxQ, minBlob, minQ);
+        return { blob: found.blob, note: `Target ≤ ${targetLabel} met (${Math.round(found.q * 100)}% quality)`, usedWidth: width, usedHeight: height };
+      }
+    } finally { canvas.width = 0; canvas.height = 0; }
+  } else if (targetType === "image/png") {
+    const paletteQualities = [65, 45, 25];
+    for (let i = 0; i < paletteQualities.length; i++) {
+      const pq = paletteQualities[i];
+      if (pq >= item.quality) continue;
+      const qAttempt = await renderAndEncodeTinyStyle(source, width, height, "image/png", pq);
+      if (qAttempt && qAttempt.blob && qAttempt.blob.size <= targetBytes) {
+        return { blob: qAttempt.blob, note: `Target ≤ ${targetLabel} met`, usedWidth: width, usedHeight: height };
+      }
+    }
+  }
+  const scaleToFit = async (attempt, curW, curH, lastBlob) => {
+    if (attempt >= 5 || (curW <= 32 && curH <= 32)) {
+      return lastBlob ? { blob: lastBlob, note: lastBlob.size <= targetBytes ? `Target ≤ ${targetLabel} met (${curW}×${curH}px)` : `Closest possible to ${targetLabel}`, usedWidth: curW, usedHeight: curH } : null;
+    }
+    const currentSize = lastBlob ? lastBlob.size : targetBytes * 2;
+    const ratio = Math.max(0.35, Math.min(0.85, Math.sqrt(targetBytes / currentSize) * 0.92));
+    const nextW = Math.max(32, Math.round(curW * ratio));
+    const nextH = Math.max(32, Math.round(curH * ratio));
+    if (nextW === curW && nextH === curH) return { blob: lastBlob, note: `Closest possible to ${targetLabel}`, usedWidth: curW, usedHeight: curH };
+    const qForScaled = targetType === "image/png" ? Math.min(item.quality, 70) : Math.min(item.quality, 78);
+    const res = await renderAndEncodeTinyStyle(source, nextW, nextH, targetType, qForScaled);
+    if (!res || !res.blob) return null;
+    if (res.blob.size <= targetBytes) return { blob: res.blob, note: `Target ≤ ${targetLabel} met (${nextW}×${nextH}px)`, usedWidth: nextW, usedHeight: nextH };
+    return scaleToFit(attempt + 1, nextW, nextH, res.blob);
+  };
+  return scaleToFit(0, width, height, initial ? initial.blob : null);
+}
+
+async function compressPngTinyStyle(canvas, ctx, quality) {
+  const losslessBlob = await canvasToBlobAsync(canvas, "image/png", 1);
+  const totalPixels = canvas.width * canvas.height;
+  if (quality >= 99 || typeof CompressionStream === "undefined" || totalPixels > 14000000) {
+    return losslessBlob ? { blob: losslessBlob, note: "" } : null;
+  }
+  try {
+    const width = canvas.width, height = canvas.height;
+    const imgData = ctx.getImageData(0, 0, width, height).data;
+    const exactColors = new Map();
+    let exceeds256 = false;
+    const checkExactColorsSlice = async (startP) => {
+      const endP = Math.min(totalPixels, startP + 16384);
+      for (let p = startP; p < endP; p++) {
+        const idx = p * 4;
+        const a = imgData[idx + 3];
+        const rgbaKey = a === 0 ? 0 : (((imgData[idx] << 24) | (imgData[idx + 1] << 16) | (imgData[idx + 2] << 8) | a) >>> 0);
+        if (!exactColors.has(rgbaKey)) {
+          if (exactColors.size >= 256) { exceeds256 = true; return; }
+          exactColors.set(rgbaKey, [a === 0 ? 0 : imgData[idx], a === 0 ? 0 : imgData[idx + 1], a === 0 ? 0 : imgData[idx + 2], a]);
+        }
+      }
+      if (!exceeds256 && endP < totalPixels) { await nextTick(); return checkExactColorsSlice(endP); }
+    };
+    await checkExactColorsSlice(0);
+    if (!exceeds256 && exactColors.size > 0) {
+      const palette = Array.from(exactColors.values()).sort((a, b) => a[3] - b[3]);
+      const keyToIndex = new Map();
+      palette.forEach((rgba, idx) => {
+        const key = rgba[3] === 0 ? 0 : (((rgba[0] << 24) | (rgba[1] << 16) | (rgba[2] << 8) | rgba[3]) >>> 0);
+        keyToIndex.set(key, idx);
+      });
+      const rawScanlines = new Uint8Array(height * (width + 1));
+      const rowsPerSlice = Math.max(1, Math.floor(16384 / Math.max(1, width)));
+      const mapExactRows = async (startY) => {
+        const endY = Math.min(height, startY + rowsPerSlice);
+        for (let y = startY; y < endY; y++) {
+          const rowOut = y * (width + 1);
+          rawScanlines[rowOut] = 0;
+          const rowIn = y * width * 4;
+          for (let x = 0; x < width; x++) {
+            const pIdx = rowIn + x * 4;
+            const a = imgData[pIdx + 3];
+            const key = a === 0 ? 0 : (((imgData[pIdx] << 24) | (imgData[pIdx + 1] << 16) | (imgData[pIdx + 2] << 8) | a) >>> 0);
+            rawScanlines[rowOut + 1 + x] = keyToIndex.get(key) || 0;
+          }
+        }
+        if (endY < height) { await nextTick(); return mapExactRows(endY); }
+      };
+      await mapExactRows(0);
+      const exactIndexedBlob = await encodeIndexedPng(width, height, palette, rawScanlines);
+      if (exactIndexedBlob && (!losslessBlob || exactIndexedBlob.size < losslessBlob.size)) return { blob: exactIndexedBlob, note: "" };
+      return losslessBlob ? { blob: losslessBlob, note: "" } : null;
+    }
+    const maxColors = quality >= 80 ? 256 : Math.max(32, Math.min(256, Math.round((quality / 80) * 256)));
+    const sampleStep = Math.max(1, Math.floor(totalPixels / 120000));
+    const sampledPixels = [];
+    let hasFullTransparent = false;
+    const collectSamplesSlice = async (startP) => {
+      const endP = Math.min(totalPixels, startP + sampleStep * 16384);
+      for (let p = startP; p < endP; p += sampleStep) {
+        const idx = p * 4;
+        const a = imgData[idx + 3];
+        if (a === 0) { hasFullTransparent = true; continue; }
+        sampledPixels.push([imgData[idx], imgData[idx + 1], imgData[idx + 2], a]);
+      }
+      if (endP < totalPixels) { await nextTick(); return collectSamplesSlice(endP); }
+    };
+    await collectSamplesSlice(0);
+    const reservedTransparentSlots = hasFullTransparent ? 1 : 0;
+    const targetQuantColors = Math.max(1, maxColors - reservedTransparentSlots);
+    const quantizedPalette = medianCutQuantize(sampledPixels, targetQuantColors);
+    if (hasFullTransparent) quantizedPalette.unshift([0, 0, 0, 0]);
+    quantizedPalette.sort((a, b) => a[3] - b[3]);
+    if (quantizedPalette.length === 0) return losslessBlob ? { blob: losslessBlob, note: "" } : null;
+    const opaqueIndices = [];
+    for (let i = 0; i < quantizedPalette.length; i++) { if (quantizedPalette[i][3] >= 250) opaqueIndices.push(i); }
+    if (opaqueIndices.length === 0) { for (let i = 0; i < quantizedPalette.length; i++) { if (quantizedPalette[i][3] > 0) opaqueIndices.push(i); } }
+    const rgbLut = new Uint8Array(32768);
+    const buildLutSlice = async (startK) => {
+      const endK = Math.min(32768, startK + 4096);
+      for (let k = startK; k < endK; k++) {
+        const r = ((k >> 10) & 31) * 8 + 4, g = ((k >> 5) & 31) * 8 + 4, b = (k & 31) * 8 + 4;
+        let bestIdx = opaqueIndices.length ? opaqueIndices[0] : 0, bestDist = Infinity;
+        for (let j = 0; j < opaqueIndices.length; j++) {
+          const pIdx = opaqueIndices[j];
+          const dr = r - quantizedPalette[pIdx][0], dg = g - quantizedPalette[pIdx][1], db = b - quantizedPalette[pIdx][2];
+          const dist = dr * dr * 3 + dg * dg * 6 + db * db * 1;
+          if (dist < bestDist) { bestDist = dist; bestIdx = pIdx; }
+        }
+        rgbLut[k] = bestIdx;
+      }
+      if (endK < 32768) { await nextTick(); return buildLutSlice(endK); }
+    };
+    await buildLutSlice(0);
+    const findNearestRgba = (r, g, b, a) => {
+      if (a <= 4 && hasFullTransparent) return 0;
+      if (a >= 252 && opaqueIndices.length > 0) {
+        const cr = r < 0 ? 0 : r > 255 ? 255 : r, cg = g < 0 ? 0 : g > 255 ? 255 : g, cb = b < 0 ? 0 : b > 255 ? 255 : b;
+        const key = ((cr >> 3) << 10) | ((cg >> 3) << 5) | (cb >> 3);
+        return rgbLut[key];
+      }
+      let bestIdx = 0, bestDist = Infinity;
+      for (let i = 0; i < quantizedPalette.length; i++) {
+        const dr = r - quantizedPalette[i][0], dg = g - quantizedPalette[i][1], db = b - quantizedPalette[i][2], da = a - quantizedPalette[i][3];
+        const dist = dr * dr * 3 + dg * dg * 6 + db * db * 1 + da * da * 8;
+        if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+      }
+      return bestIdx;
+    };
+    const ditherStrength = quality >= 70 ? 0.65 : 0.78;
+    const rawScanlines = new Uint8Array(height * (width + 1));
+    let errCurrR = new Float32Array(width + 2), errCurrG = new Float32Array(width + 2), errCurrB = new Float32Array(width + 2);
+    let errNextR = new Float32Array(width + 2), errNextG = new Float32Array(width + 2), errNextB = new Float32Array(width + 2);
+    const rowsPerSlice = Math.max(1, Math.floor(12288 / Math.max(1, width)));
+    const ditherRowsSlice = async (startY) => {
+      const endY = Math.min(height, startY + rowsPerSlice);
+      for (let y = startY; y < endY; y++) {
+        const rowOut = y * (width + 1);
+        rawScanlines[rowOut] = 0;
+        const rowIn = y * width * 4;
+        for (let x = 0; x < width; x++) {
+          const pIdx = rowIn + x * 4;
+          const origR = imgData[pIdx], origG = imgData[pIdx + 1], origB = imgData[pIdx + 2], origA = imgData[pIdx + 3];
+          if (origA === 0 && hasFullTransparent) { rawScanlines[rowOut + 1 + x] = 0; continue; }
+          const r = origR + errCurrR[x + 1], g = origG + errCurrG[x + 1], b = origB + errCurrB[x + 1];
+          const palIdx = findNearestRgba(r, g, b, origA);
+          rawScanlines[rowOut + 1 + x] = palIdx;
+          if (origA === 255) {
+            const chosen = quantizedPalette[palIdx];
+            const er = (r - chosen[0]) * ditherStrength, eg = (g - chosen[1]) * ditherStrength, eb = (b - chosen[2]) * ditherStrength;
+            const cer = er < -32 ? -32 : er > 32 ? 32 : er, ceg = eg < -32 ? -32 : eg > 32 ? 32 : eg, ceb = eb < -32 ? -32 : eb > 32 ? 32 : eb;
+            errCurrR[x + 2] += cer * (7 / 16); errCurrG[x + 2] += ceg * (7 / 16); errCurrB[x + 2] += ceb * (7 / 16);
+            errNextR[x] += cer * (3 / 16); errNextG[x] += ceg * (3 / 16); errNextB[x] += ceb * (3 / 16);
+            errNextR[x + 1] += cer * (5 / 16); errNextG[x + 1] += ceg * (5 / 16); errNextB[x + 1] += ceb * (5 / 16);
+            errNextR[x + 2] += cer * (1 / 16); errNextG[x + 2] += ceg * (1 / 16); errNextB[x + 2] += ceb * (1 / 16);
+          }
+        }
+        const tmpR = errCurrR; errCurrR = errNextR; errNextR = tmpR; errNextR.fill(0);
+        const tmpG = errCurrG; errCurrG = errNextG; errNextG = tmpG; errNextG.fill(0);
+        const tmpB = errCurrB; errCurrB = errNextB; errNextB = tmpB; errNextB.fill(0);
+      }
+      if (endY < height) { await nextTick(); return ditherRowsSlice(endY); }
+    };
+    await ditherRowsSlice(0);
+    const indexedBlob = await encodeIndexedPng(width, height, quantizedPalette, rawScanlines);
+    if (indexedBlob && (!losslessBlob || indexedBlob.size < losslessBlob.size)) return { blob: indexedBlob, note: "" };
+    return losslessBlob ? { blob: losslessBlob, note: "" } : null;
+  } catch (pngErr) { return losslessBlob ? { blob: losslessBlob, note: "" } : null; }
+}
+
+function medianCutQuantize(pixels, maxColors) {
+  if (!pixels || pixels.length === 0) return [];
+  if (pixels.length <= maxColors) {
+    const uniq = new Map();
+    for (let i = 0; i < pixels.length; i++) {
+      const p = pixels[i];
+      const k = `${p[0]},${p[1]},${p[2]},${p[3]}`;
+      if (!uniq.has(k)) uniq.set(k, p);
+    }
+    return Array.from(uniq.values());
+  }
+  const makeBox = (arr) => {
+    let minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0, minA = 255, maxA = 0;
+    for (let i = 0; i < arr.length; i++) {
+      const p = arr[i];
+      if (p[0] < minR) minR = p[0]; if (p[0] > maxR) maxR = p[0];
+      if (p[1] < minG) minG = p[1]; if (p[1] > maxG) maxG = p[1];
+      if (p[2] < minB) minB = p[2]; if (p[2] > maxB) maxB = p[2];
+      if (p[3] < minA) minA = p[3]; if (p[3] > maxA) maxA = p[3];
+    }
+    const rRange = (maxR - minR) * 1.15, gRange = (maxG - minG) * 1.45, bRange = (maxB - minB) * 0.85, aRange = (maxA - minA) * 1.6;
+    const maxRange = Math.max(rRange, gRange, bRange, aRange);
+    let splitAxis = 1;
+    if (maxRange === aRange) splitAxis = 3;
+    else if (maxRange === gRange) splitAxis = 1;
+    else if (maxRange === rRange) splitAxis = 0;
+    else splitAxis = 2;
+    return { pixels: arr, maxRange, splitAxis, score: maxRange * Math.sqrt(arr.length) };
+  };
+  const boxes = [makeBox(pixels)];
+  while (boxes.length < maxColors) {
+    let bestIdx = -1, bestScore = 0;
+    for (let i = 0; i < boxes.length; i++) {
+      if (boxes[i].pixels.length > 1 && boxes[i].maxRange > 0 && boxes[i].score > bestScore) { bestScore = boxes[i].score; bestIdx = i; }
+    }
+    if (bestIdx === -1) break;
+    const targetBox = boxes[bestIdx];
+    const axis = targetBox.splitAxis;
+    targetBox.pixels.sort((a, b) => a[axis] - b[axis]);
+    const mid = Math.floor(targetBox.pixels.length / 2);
+    const leftPixels = targetBox.pixels.slice(0, mid);
+    const rightPixels = targetBox.pixels.slice(mid);
+    boxes.splice(bestIdx, 1, makeBox(leftPixels), makeBox(rightPixels));
+  }
+  return boxes.map((box) => {
+    let sumR = 0, sumG = 0, sumB = 0, sumA = 0;
+    const len = box.pixels.length;
+    for (let i = 0; i < len; i++) { sumR += box.pixels[i][0]; sumG += box.pixels[i][1]; sumB += box.pixels[i][2]; sumA += box.pixels[i][3]; }
+    return [Math.round(sumR / len), Math.round(sumG / len), Math.round(sumB / len), Math.round(sumA / len)];
+  });
+}
+
+async function encodeIndexedPng(width, height, palette, rawScanlines) {
+  const cs = new CompressionStream("deflate");
+  const writer = cs.writable.getWriter();
+  writer.write(rawScanlines);
+  writer.close();
+  const compressedData = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+  const signature = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
+  const ihdrData = new Uint8Array(13);
+  const ihdrView = new DataView(ihdrData.buffer);
+  ihdrView.setUint32(0, width, false); ihdrView.setUint32(4, height, false);
+  ihdrData[8] = 8; ihdrData[9] = 3;
+  const ihdrChunk = await makePngChunk("IHDR", ihdrData);
+  const plteData = new Uint8Array(palette.length * 3);
+  for (let i = 0; i < palette.length; i++) { plteData[i * 3] = palette[i][0]; plteData[i * 3 + 1] = palette[i][1]; plteData[i * 3 + 2] = palette[i][2]; }
+  const plteChunk = await makePngChunk("PLTE", plteData);
+  let lastAlphaIdx = -1;
+  for (let i = 0; i < palette.length; i++) { if (palette[i][3] < 255) lastAlphaIdx = i; }
+  const chunks = [signature, ihdrChunk, plteChunk];
+  if (lastAlphaIdx >= 0) {
+    const trnsData = new Uint8Array(lastAlphaIdx + 1);
+    for (let i = 0; i <= lastAlphaIdx; i++) trnsData[i] = palette[i][3];
+    chunks.push(await makePngChunk("tRNS", trnsData));
+  }
+  chunks.push(await makePngChunk("IDAT", compressedData));
+  chunks.push(await makePngChunk("IEND", new Uint8Array(0)));
+  return new Blob(chunks, { type: "image/png" });
+}
+
+async function makePngChunk(typeStr, dataBytes) {
+  const chunk = new Uint8Array(12 + dataBytes.length);
+  const view = new DataView(chunk.buffer);
+  view.setUint32(0, dataBytes.length, false);
+  for (let i = 0; i < 4; i++) chunk[4 + i] = typeStr.charCodeAt(i);
+  chunk.set(dataBytes, 8);
+  const crc = await crc32Chunked(chunk.subarray(4, 8 + dataBytes.length));
+  view.setUint32(8 + dataBytes.length, crc, false);
+  return chunk;
+}
+
+function sanitizeFilenameStem(raw) {
+  return String(raw || "").replace(/[\/\\:*?"<>|]/g, "-").replace(/\s+/g, " ").trim();
+}
+
+function appendFileCard(item) {
+  const card = document.createElement("div");
+  card.className = "file-item"; card.id = `card-${item.id}`;
+  card.innerHTML = buildCardHTML(item);
+  fileList.appendChild(card);
+  attachCardEvents(card, item);
+}
+
+function updateSingleCard(item) {
+  const card = document.getElementById(`card-${item.id}`);
+  if (!card) return;
+  card.innerHTML = buildCardHTML(item);
+  attachCardEvents(card, item);
+  updateSummary(false);
+  if (activePreviewId === item.id) syncPreviewModal(item);
+}
+
+function buildCardHTML(item) {
+  const gearIconSVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>`;
+  const eyeIconSVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+  const penIconSVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
+  const checkIconSVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+  const crossIconSVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+  const displayFilename = item.filename || item.file.name;
+  const currentExt = item.displayExt || item.actualExt || "jpg";
+  const extControlHTML = item.editingExt
+    ? `<select class="ext-select-native" id="ext-select-${item.id}" aria-label="Select file extension">${EXTENSION_OPTIONS.map((ext) => `<option value="${ext}" ${ext === currentExt ? "selected" : ""}>.${ext}</option>`).join("")}</select>`
+    : `<button type="button" class="btn-ext-pill" data-action="edit-ext" title="Click to change file extension (.jpg, .png, .webp, etc.)">.${escapeHtml(currentExt)} &#9662;</button>`;
+  const nameSectionHTML = item.renaming
+    ? `<div class="rename-inline-box"><input type="text" class="rename-inline-input" id="rename-input-${item.id}" value="${escapeHtml(item.customBaseName)}" aria-label="New file name" />${extControlHTML}<button type="button" class="btn-rename-save" data-action="save-rename" title="Save name" aria-label="Save name">${checkIconSVG}</button></div>`
+    : `<span class="file-stem-text" title="${escapeHtml(displayFilename)}">${escapeHtml(item.customBaseName)}</span>${extControlHTML}<button type="button" class="btn-rename-pen" data-action="start-rename" title="Rename image" aria-label="Rename image">${penIconSVG}</button>`;
+  const extMismatch = item.actualExt && normalizeExt(currentExt) !== normalizeExt(item.actualExt);
+  const actualFormatLabel = (item.actualExt || "JPG").toUpperCase();
+  const targetExtLabel = currentExt.toUpperCase();
+  let honestyHTML = "";
+  if (extMismatch) {
+    honestyHTML = `<div class="ext-honesty-note">This only changes your extension to <strong>.${escapeHtml(currentExt)}</strong> (actual data is still ${escapeHtml(actualFormatLabel)}). For real ${escapeHtml(targetExtLabel)} conversion, <a href="#real-convert-${item.id}" data-action="real-convert">click here</a>.</div>`;
+  } else if (item.extConversionInfo) {
+    honestyHTML = `<div class="ext-honesty-note" style="background: var(--success-bg); color: var(--success-text); border-color: #a7f3d0;">${escapeHtml(item.extConversionInfo)}</div>`;
+  }
+  let metaHTML = "", actionButtonsHTML = "";
+  if (item.error) {
+    metaHTML = `<span class="savings-pill neutral">${escapeHtml(item.error)}</span>`;
+  } else {
+    const diff = item.file.size - item.blob.size;
+    const pct = Math.round((diff / item.file.size) * 100);
+    const isSmaller = diff > 0;
+    const badgeText = item.note ? item.note : isSmaller ? `-${pct}% smaller` : "0% saved (already optimal)";
+    metaHTML = `<span>${formatBytes(item.file.size)} &rarr; <strong>${formatBytes(item.blob.size)}</strong></span><span>&bull; ${item.width}&times;${item.height}px</span><span class="savings-pill ${isSmaller || item.note.includes("met") ? "" : "neutral"}">${escapeHtml(badgeText)}</span>`;
+    actionButtonsHTML = `<button type="button" class="btn-preview" data-action="open-preview" title="Compare Before & After preview with zoom & full screen">${eyeIconSVG} Preview</button><button type="button" class="btn-gear ${item.settingsOpen ? "active" : ""}" data-action="toggle-settings" title="Settings (Quality, Targeted Size, Dimensions)" aria-expanded="${item.settingsOpen}">${gearIconSVG}</button><a class="btn-download" id="dl-link-${item.id}" href="${item.url}" download="${escapeHtml(displayFilename)}">Download</a>`;
+  }
+  return `<div class="file-main-row"><div class="file-thumb-wrap" data-action="open-preview" title="Click for Before & After preview"><img class="file-thumb" src="${item.url || ""}" alt="Preview of ${escapeHtml(displayFilename)}" /></div><div class="file-info"><div class="file-name-row">${nameSectionHTML}</div>${honestyHTML}<div class="file-meta">${metaHTML}</div></div><div class="file-card-actions">${actionButtonsHTML}<button type="button" class="btn-remove-item" data-action="remove-item" title="Remove this image" aria-label="Remove this image">${crossIconSVG}</button></div></div><div class="item-settings-drawer ${item.settingsOpen ? "" : "hidden"}"><div class="mini-control"><label for="q-${item.id}">Quality:</label><input type="range" id="q-${item.id}" min="5" max="100" value="${item.quality}" /><span class="mini-q-badge" id="q-val-${item.id}">${item.quality}%</span></div><div class="mini-control"><label for="ts-${item.id}" title="Optional maximum file size">Targeted Size:</label><div class="target-size-group"><input type="number" id="ts-${item.id}" class="target-size-input" placeholder="Optional" step="any" min="1" value="${escapeHtml(item.targetSizeValue)}" /><select id="tu-${item.id}" class="target-unit-select" aria-label="Target size unit"><option value="KB" ${item.targetSizeUnit === "KB" ? "selected" : ""}>KB</option><option value="MB" ${item.targetSizeUnit === "MB" ? "selected" : ""}>MB</option></select></div></div><div class="mini-control"><label for="sz-${item.id}">Dimensions:</label><select id="sz-${item.id}"><option value="original" ${item.sizeMode === "original" ? "selected" : ""}>Original</option><option value="75" ${item.sizeMode === "75" ? "selected" : ""}>75% Scale</option><option value="50" ${item.sizeMode === "50" ? "selected" : ""}>50% Scale</option><option value="1920" ${item.sizeMode === "1920" ? "selected" : ""}>Max 1920px</option><option value="1280" ${item.sizeMode === "1280" ? "selected" : ""}>Max 1280px</option><option value="800" ${item.sizeMode === "800" ? "selected" : ""}>Max 800px</option><option value="custom" ${item.sizeMode === "custom" ? "selected" : ""}>Custom px</option></select><input type="number" id="cw-${item.id}" class="mini-custom-width ${item.sizeMode === "custom" ? "" : "hidden"}" placeholder="Width" min="10" max="20000" value="${escapeHtml(item.customWidth)}" /></div></div>`;
+}
+
+function attachCardEvents(card, item) {
+  const removeBtn = card.querySelector('[data-action="remove-item"]');
+  removeBtn.addEventListener("click", () => removeSingleItem(item.id));
+  card.querySelectorAll('[data-action="open-preview"]').forEach((el) => { el.addEventListener("click", () => openPreviewModal(item.id)); });
+  const editExtBtn = card.querySelector('[data-action="edit-ext"]');
+  if (editExtBtn) {
+    editExtBtn.addEventListener("click", () => {
+      item.editingExt = true; updateSingleCard(item);
+      const sel = document.getElementById(`ext-select-${item.id}`);
+      if (sel) sel.focus();
+    });
+  }
+  const extSelect = card.querySelector(`#ext-select-${item.id}`);
+  if (extSelect) {
+    const applyExtSelection = () => {
+      const chosenExt = extSelect.value;
+      item.displayExt = chosenExt; item.filename = `${item.customBaseName}.${chosenExt}`;
+      item.extConversionInfo = ""; item.editingExt = false; updateSingleCard(item);
+    };
+    extSelect.addEventListener("change", applyExtSelection);
+    extSelect.addEventListener("blur", applyExtSelection);
+  }
+  const realConvertLink = card.querySelector('[data-action="real-convert"]');
+  if (realConvertLink) {
+    realConvertLink.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const chosenExt = (item.displayExt || "").toLowerCase();
+      const targetMime = CONVERTIBLE_MIME_MAP[chosenExt];
+      if (!targetMime) {
+        item.extConversionInfo = `Browsers cannot natively encode .${chosenExt.toUpperCase()} offline—select .png, .jpg, or .webp for instant real conversion.`;
+        updateSingleCard(item); return;
+      }
+      item.format = targetMime; item.extConversionInfo = `Converted to genuine ${chosenExt.toUpperCase()} format!`;
+      await queueRecompressSingle(item);
+    });
+  }
+  const startRenameBtn = card.querySelector('[data-action="start-rename"]');
+  if (startRenameBtn) {
+    startRenameBtn.addEventListener("click", () => {
+      item.renaming = true; updateSingleCard(item);
+      const inp = document.getElementById(`rename-input-${item.id}`);
+      if (inp) { inp.focus(); inp.select(); }
+    });
+  }
+  const renameInput = card.querySelector(`#rename-input-${item.id}`);
+  const saveRenameBtn = card.querySelector('[data-action="save-rename"]');
+  if (renameInput) {
+    const commitRename = () => {
+      if (!item.renaming) return;
+      const sanitized = sanitizeFilenameStem(renameInput.value);
+      if (sanitized) {
+        item.customBaseName = sanitized;
+        const ext = item.displayExt || item.actualExt || "jpg";
+        item.filename = `${sanitized}.${ext}`;
+      }
+      item.renaming = false; updateSingleCard(item);
+    };
+    if (saveRenameBtn) {
+      saveRenameBtn.addEventListener("mousedown", (e) => { e.preventDefault(); commitRename(); });
+    }
+    renameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); commitRename(); }
+      else if (e.key === "Escape") { e.preventDefault(); item.renaming = false; updateSingleCard(item); }
+    });
+    renameInput.addEventListener("blur", commitRename);
+  }
+  const gearBtn = card.querySelector('[data-action="toggle-settings"]');
+  const drawer = card.querySelector(".item-settings-drawer");
+  const qSlider = card.querySelector(`#q-${item.id}`);
+  const qVal = card.querySelector(`#q-val-${item.id}`);
+  const szSelect = card.querySelector(`#sz-${item.id}`);
+  const cwInput = card.querySelector(`#cw-${item.id}`);
+  const tsInput = card.querySelector(`#ts-${item.id}`);
+  const tuSelect = card.querySelector(`#tu-${item.id}`);
+  if (gearBtn && drawer) {
+    gearBtn.addEventListener("click", () => {
+      item.settingsOpen = !item.settingsOpen;
+      gearBtn.classList.toggle("active", item.settingsOpen);
+      gearBtn.setAttribute("aria-expanded", String(item.settingsOpen));
+      drawer.classList.toggle("hidden", !item.settingsOpen);
+    });
+  }
+  if (qSlider) {
+    qSlider.addEventListener("input", () => { qVal.textContent = `${qSlider.value}%`; });
+    qSlider.addEventListener("change", async () => { item.quality = parseInt(qSlider.value, 10); await queueRecompressSingle(item); });
+  }
+  if (szSelect) {
+    szSelect.addEventListener("change", async () => {
+      item.sizeMode = szSelect.value;
+      if (item.sizeMode === "custom") { cwInput.classList.remove("hidden"); cwInput.focus(); if (item.customWidth) await queueRecompressSingle(item); }
+      else { cwInput.classList.add("hidden"); await queueRecompressSingle(item); }
+    });
+  }
+  if (cwInput) {
+    cwInput.addEventListener("change", async () => {
+      item.customWidth = cwInput.value;
+      if (item.customWidth && parseInt(item.customWidth, 10) > 0) await queueRecompressSingle(item);
+    });
+  }
+  if (tsInput && tuSelect) {
+    const handleTargetSizeChange = async () => {
+      const nextVal = tsInput.value.trim(), nextUnit = tuSelect.value;
+      if (nextVal === item.targetSizeValue && nextUnit === item.targetSizeUnit) return;
+      item.targetSizeValue = nextVal; item.targetSizeUnit = nextUnit;
+      await queueRecompressSingle(item);
+    };
+    tsInput.addEventListener("change", handleTargetSizeChange);
+    tsInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tsInput.blur(); handleTargetSizeChange(); } });
+    tuSelect.addEventListener("change", async () => {
+      item.targetSizeUnit = tuSelect.value;
+      if (tsInput.value.trim() !== "") { item.targetSizeValue = tsInput.value.trim(); await queueRecompressSingle(item); }
+    });
+  }
+}
+
+function openPreviewModal(itemId) {
+  const item = imageItems.find((x) => x.id === itemId);
+  if (!item || !item.blob) return;
+  activePreviewId = item.id; splitPercent = 50; applySplitPosition(50);
+  setPreviewZoom(1);
+  // Default: options visible, cross button visible, gear hidden
+  setPreviewSettingsVisibility(true);
+  syncPreviewModal(item); previewModal.classList.remove("hidden");
+}
+
+async function closePreviewModal(e) {
+  if (e && e.target && e.target.id !== "previewModal") return;
+  if (isFullScreen) await setFullScreenState(false);
+  activePreviewId = null; previewModal.classList.add("hidden");
+}
+
+function setPreviewSettingsVisibility(show) {
+  previewSettingsOpen = show;
+  previewControlsGrid.classList.toggle("hidden", !show);
+  // Toggle floating buttons: cross visible when options shown, gear visible when options hidden
+  previewFloatingCloseBtn.classList.toggle("hidden", !show);
+  previewFloatingGearBtn.classList.toggle("hidden", show);
+}
+
+// Floating close button (below images) - hides options, shows gear
+previewFloatingCloseBtn.addEventListener("click", () => {
+  setPreviewSettingsVisibility(false);
+});
+
+// Floating gear button (below images) - shows options, shows cross
+previewFloatingGearBtn.addEventListener("click", () => {
+  setPreviewSettingsVisibility(true);
+});
+
+function setPreviewMode(mode) {
+  previewMode = mode;
+  if (mode === "side-by-side") {
+    modeSideBySideBtn.classList.add("active"); modeSplitSliderBtn.classList.remove("active");
+    sideBySideView.classList.remove("hidden"); splitSliderView.classList.add("hidden");
+  } else {
+    modeSplitSliderBtn.classList.add("active"); modeSideBySideBtn.classList.remove("active");
+    splitSliderView.classList.remove("hidden"); sideBySideView.classList.add("hidden");
+    applySplitPosition(splitPercent);
+  }
+  applyZoomTransform();
+}
+modeSideBySideBtn.addEventListener("click", () => setPreviewMode("side-by-side"));
+modeSplitSliderBtn.addEventListener("click", () => setPreviewMode("split"));
+
+function setPreviewZoom(newZoom) {
+  const clamped = Math.max(0.5, Math.min(5, Math.round(newZoom * 100) / 100));
+  previewZoom = clamped;
+  if (previewZoom <= 1) { panX = 0; panY = 0; }
+  updateZoomDropdownUI(); applyZoomTransform();
+}
+
+function updateZoomDropdownUI() {
+  const targetStr = String(previewZoom);
+  let matched = false;
+  for (let i = 0; i < zoomPresetSelect.options.length; i++) {
+    if (parseFloat(zoomPresetSelect.options[i].value) === previewZoom) { zoomPresetSelect.selectedIndex = i; matched = true; break; }
+  }
+  const customOpt = zoomPresetSelect.querySelector('option[data-custom-zoom="1"]');
+  if (matched) { if (customOpt) customOpt.remove(); }
+  else {
+    const opt = customOpt || document.createElement("option");
+    opt.dataset.customZoom = "1"; opt.value = targetStr; opt.textContent = `${Math.round(previewZoom * 100)}%`;
+    if (!customOpt) zoomPresetSelect.appendChild(opt);
+    zoomPresetSelect.value = targetStr;
+  }
+}
+
+function applyZoomTransform() {
+  const transformVal = `translate(${panX}px, ${panY}px) scale(${previewZoom})`;
+  previewBeforeImg.style.transform = transformVal; previewAfterImg.style.transform = transformVal;
+  splitBeforeImg.style.transform = transformVal; splitAfterImg.style.transform = transformVal;
+  const canPan = previewZoom > 1;
+  beforePane.classList.toggle("can-pan", canPan); afterPane.classList.toggle("can-pan", canPan);
+  splitImgFrame.classList.toggle("can-pan", canPan);
+}
+
+zoomInBtn.addEventListener("click", () => { const step = previewZoom < 1.5 ? 0.25 : 0.5; setPreviewZoom(previewZoom + step); });
+zoomOutBtn.addEventListener("click", () => { const step = previewZoom <= 1.5 ? 0.25 : 0.5; setPreviewZoom(previewZoom - step); });
+zoomResetBtn.addEventListener("click", () => { setPreviewZoom(1); });
+zoomPresetSelect.addEventListener("change", () => { setPreviewZoom(parseFloat(zoomPresetSelect.value) || 1); });
+previewStage.addEventListener("wheel", (e) => { e.preventDefault(); const delta = e.deltaY < 0 ? 0.2 : -0.2; setPreviewZoom(previewZoom + delta); }, { passive: false });
+[beforePane, afterPane, splitImgFrame].forEach((el) => {
+  el.addEventListener("dblclick", (e) => { if (e.target && e.target.closest(".split-divider-line")) return; setPreviewZoom(previewZoom > 1 ? 1 : 2); });
+});
+
+let isPanning = false, panStartX = 0, panStartY = 0, panOriginX = 0, panOriginY = 0;
+function startPan(e) {
+  if (previewZoom <= 1) return;
+  if (e.target && e.target.closest(".split-divider-line")) return;
+  if (e.target && e.target.closest(".preview-floating-actions")) return;
+  isPanning = true; panStartX = e.clientX; panStartY = e.clientY;
+  panOriginX = panX; panOriginY = panY;
+}
+[beforePane, afterPane, splitImgFrame].forEach((pane) => { pane.addEventListener("pointerdown", startPan); });
+window.addEventListener("pointermove", (e) => {
+  if (!isPanning) return;
+  const dx = e.clientX - panStartX, dy = e.clientY - panStartY;
+  const maxOffset = 450 * previewZoom;
+  panX = Math.max(-maxOffset, Math.min(maxOffset, panOriginX + dx));
+  panY = Math.max(-maxOffset, Math.min(maxOffset, panOriginY + dy));
+  applyZoomTransform();
+});
+window.addEventListener("pointerup", () => { isPanning = false; });
+
+async function setFullScreenState(enable) {
+  isFullScreen = enable;
+  previewModal.classList.toggle("is-fullscreen", enable);
+  fullscreenToggleBtn.classList.toggle("active", enable);
+  fullscreenExpandIcon.classList.toggle("hidden", enable);
+  fullscreenCompressIcon.classList.toggle("hidden", !enable);
+  fullscreenBtnLabel.textContent = enable ? "Exit Full Screen" : "Full Screen";
+  try {
+    if (enable && document.fullscreenEnabled && !document.fullscreenElement) await previewModal.requestFullscreen();
+    else if (!enable && document.fullscreenElement) await document.exitFullscreen();
+  } catch (_) {}
+}
+fullscreenToggleBtn.addEventListener("click", () => { setFullScreenState(!isFullScreen); });
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement && isFullScreen) {
+    isFullScreen = false; previewModal.classList.remove("is-fullscreen");
+    fullscreenToggleBtn.classList.remove("active"); fullscreenExpandIcon.classList.remove("hidden");
+    fullscreenCompressIcon.classList.add("hidden"); fullscreenBtnLabel.textContent = "Full Screen";
+  }
+});
+
+function applySplitPosition(pct) {
+  const clamped = Math.max(2, Math.min(98, pct));
+  splitPercent = clamped;
+  splitBeforeOverlay.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+  splitDividerLine.style.left = `${clamped}%`;
+}
+let isDraggingSplit = false;
+function updateSplitFromClientX(clientX) {
+  const rect = splitImgFrame.getBoundingClientRect();
+  if (!rect.width) return;
+  const pct = ((clientX - rect.left) / rect.width) * 100;
+  applySplitPosition(pct);
+}
+splitDividerLine.addEventListener("pointerdown", (e) => { e.stopPropagation(); isDraggingSplit = true; updateSplitFromClientX(e.clientX); });
+splitImgFrame.addEventListener("pointerdown", (e) => {
+  if (e.target && e.target.closest(".preview-floating-actions")) return;
+  if (previewZoom <= 1) { isDraggingSplit = true; updateSplitFromClientX(e.clientX); }
+});
+window.addEventListener("pointermove", (e) => { if (!isDraggingSplit) return; updateSplitFromClientX(e.clientX); });
+window.addEventListener("pointerup", () => { isDraggingSplit = false; });
+
+function syncPreviewModal(item) {
+  if (!item || !item.blob) return;
+  const diff = item.file.size - item.blob.size;
+  const pct = Math.round((diff / item.file.size) * 100);
+  const isSmaller = diff > 0;
+  const badgeLabel = item.note ? item.note : isSmaller ? `-${pct}% smaller` : "0% saved";
+  // Removed filename display and before/after quality text near filename
+  const origDims = item.origWidth && item.origHeight ? `${item.origWidth}×${item.origHeight}px` : "";
+  beforePaneMeta.textContent = `${formatBytes(item.file.size)}${origDims ? " • " + origDims : ""}`;
+  previewBeforeImg.src = item.origUrl; splitBeforeImg.src = item.origUrl;
+  splitLeftLabel.textContent = `BEFORE • ${formatBytes(item.file.size)}`;
+  afterPaneTitle.textContent = "AFTER (Compressed)";
+  afterPaneMeta.textContent = `${formatBytes(item.blob.size)} • ${item.width}×${item.height}px`;
+  previewAfterImg.src = item.url; splitAfterImg.src = item.url;
+  splitRightLabel.textContent = `AFTER • ${formatBytes(item.blob.size)}${isSmaller ? ` (-${pct}%)` : ""}`;
+  previewModalDownload.href = item.url; previewModalDownload.download = item.filename || item.file.name;
+  previewModalNote.textContent = "Scroll or double-click image to zoom • Drag when zoomed to pan • Use the ✕ button below to hide options.";
+  pmQuality.value = item.quality; pmQualityVal.textContent = `${item.quality}%`;
+  // Update output size display next to quality slider
+  pmOutputSize.textContent = formatBytes(item.blob.size);
+  pmTargetSize.value = item.targetSizeValue; pmTargetUnit.value = item.targetSizeUnit;
+  pmDimensions.value = item.sizeMode;
+  if (item.sizeMode === "custom") { pmCustomWidth.classList.remove("hidden"); pmCustomWidth.value = item.customWidth; }
+  else { pmCustomWidth.classList.add("hidden"); }
+}
+
+pmQuality.addEventListener("input", () => { pmQualityVal.textContent = `${pmQuality.value}%`; });
+pmQuality.addEventListener("change", async () => {
+  const item = imageItems.find((x) => x.id === activePreviewId);
+  if (!item) return; item.quality = parseInt(pmQuality.value, 10);
+  afterPaneTitle.textContent = "AFTER (Updating...)"; await queueRecompressSingle(item);
+});
+const handlePreviewTargetChange = async () => {
+  const item = imageItems.find((x) => x.id === activePreviewId);
+  if (!item) return;
+  const nextVal = pmTargetSize.value.trim(), nextUnit = pmTargetUnit.value;
+  if (nextVal === item.targetSizeValue && nextUnit === item.targetSizeUnit) return;
+  item.targetSizeValue = nextVal; item.targetSizeUnit = nextUnit;
+  afterPaneTitle.textContent = "AFTER (Updating...)"; await queueRecompressSingle(item);
+};
+pmTargetSize.addEventListener("change", handlePreviewTargetChange);
+pmTargetSize.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); pmTargetSize.blur(); handlePreviewTargetChange(); } });
+pmTargetUnit.addEventListener("change", async () => {
+  const item = imageItems.find((x) => x.id === activePreviewId);
+  if (!item) return; item.targetSizeUnit = pmTargetUnit.value;
+  if (pmTargetSize.value.trim() !== "") { item.targetSizeValue = pmTargetSize.value.trim(); afterPaneTitle.textContent = "AFTER (Updating...)"; await queueRecompressSingle(item); }
+});
+pmDimensions.addEventListener("change", async () => {
+  const item = imageItems.find((x) => x.id === activePreviewId);
+  if (!item) return; item.sizeMode = pmDimensions.value;
+  if (item.sizeMode === "custom") {
+    pmCustomWidth.classList.remove("hidden"); pmCustomWidth.focus();
+    if (item.customWidth) { afterPaneTitle.textContent = "AFTER (Updating...)"; await queueRecompressSingle(item); }
+  } else { pmCustomWidth.classList.add("hidden"); afterPaneTitle.textContent = "AFTER (Updating...)"; await queueRecompressSingle(item); }
+});
+pmCustomWidth.addEventListener("change", async () => {
+  const item = imageItems.find((x) => x.id === activePreviewId);
+  if (!item) return; item.customWidth = pmCustomWidth.value;
+  if (item.customWidth && parseInt(item.customWidth, 10) > 0) { afterPaneTitle.textContent = "AFTER (Updating...)"; await queueRecompressSingle(item); }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && activePreviewId !== null) {
+    if (isFullScreen) setFullScreenState(false); else closePreviewModal();
+  }
+});
+
+async function queueRecompressSingle(item) {
+  if (item.isCompressing) { item.pendingRecompress = true; return; }
+  item.isCompressing = true;
+  try {
+    do {
+      item.pendingRecompress = false;
+      setProcessingState(true, `Updating ${item.filename || item.file.name}...`);
+      await nextTick(); await compressItem(item); updateSingleCard(item);
+    } while (item.pendingRecompress);
+  } finally { item.isCompressing = false; setProcessingState(false); }
+}
+
+function updateSummary(keepHeading = false) {
+  let totalOrig = 0, totalComp = 0, validCount = 0;
+  imageItems.forEach((item) => {
+    if (item.blob) { totalOrig += item.file.size; totalComp += item.blob.size; validCount++; }
+  });
+  const savedBytes = Math.max(0, totalOrig - totalComp);
+  const savedPct = totalOrig > 0 ? Math.max(0, Math.round((savedBytes / totalOrig) * 100)) : 0;
+  if (!keepHeading) workspaceHeadingText.textContent = `${validCount} Image${validCount === 1 ? "" : "s"} Ready`;
+  workspaceSubtext.textContent = `Original: ${formatBytes(totalOrig)} → Compressed: ${formatBytes(totalComp)} (Saved ${formatBytes(savedBytes)} / ${savedPct}%)`;
+}
+
+function formatBytes(bytes) {
+  if (bytes === 0) return "0 B";
+  const k = 1024, sizes = ["B", "KB", "MB", "GB"];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+async function buildZipArchive(items) {
+  const encoder = new TextEncoder();
+  const usedNames = new Set();
+  const fileEntries = [];
+  let offset = 0;
+  await items.reduce((chain, item) => {
+    return chain.then(async () => {
+      let name = item.filename || "image.jpg";
+      if (usedNames.has(name)) {
+        const dotIdx = name.lastIndexOf(".");
+        const base = dotIdx !== -1 ? name.slice(0, dotIdx) : name;
+        const ext = dotIdx !== -1 ? name.slice(dotIdx) : "";
+        let counter = 2;
+        while (usedNames.has(`${base} (${counter})${ext}`)) counter++;
+        name = `${base} (${counter})${ext}`;
+      }
+      usedNames.add(name);
+      const nameBytes = encoder.encode(name);
+      const dataBuffer = await item.blob.arrayBuffer();
+      const dataBytes = new Uint8Array(dataBuffer);
+      const crc = await crc32Chunked(dataBytes);
+      const localHeader = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(localHeader.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true); lv.setUint16(10, 0, true); lv.setUint16(12, 0x0021, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, dataBytes.length, true);
+      lv.setUint32(22, dataBytes.length, true); lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
+      localHeader.set(nameBytes, 30);
+      fileEntries.push({ nameBytes, dataBytes, localHeader, crc, offset });
+      offset += localHeader.length + dataBytes.length;
+    });
+  }, Promise.resolve());
+  const centralDirParts = [];
+  let centralDirSize = 0;
+  fileEntries.forEach((entry) => {
+    const cdHeader = new Uint8Array(46 + entry.nameBytes.length);
+    const cv = new DataView(cdHeader.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true); cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0x0021, true); cv.setUint32(16, entry.crc, true);
+    cv.setUint32(20, entry.dataBytes.length, true); cv.setUint32(24, entry.dataBytes.length, true);
+    cv.setUint16(28, entry.nameBytes.length, true); cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true); cv.setUint16(34, 0, true); cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true); cv.setUint32(42, entry.offset, true);
+    cdHeader.set(entry.nameBytes, 46);
+    centralDirParts.push(cdHeader); centralDirSize += cdHeader.length;
+  });
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+  ev.setUint16(8, fileEntries.length, true); ev.setUint16(10, fileEntries.length, true);
+  ev.setUint32(12, centralDirSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+  const blobParts = [];
+  fileEntries.forEach((entry) => { blobParts.push(entry.localHeader, entry.dataBytes); });
+  blobParts.push(...centralDirParts, eocd);
+  return new Blob(blobParts, { type: "application/zip" });
+}
+
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    table[i] = c;
+  }
+  return table;
+})();
+
+function crc32Chunked(bytes) {
+  const chunkSize = 16384;
+  const step = (offset, crc) => {
+    const end = Math.min(bytes.length, offset + chunkSize);
+    let c = crc;
+    for (let i = offset; i < end; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    if (end < bytes.length) return nextTick().then(() => step(end, c));
+    return Promise.resolve((c ^ 0xffffffff) >>> 0);
+  };
+  return step(0, 0xffffffff);
+}
+
+function openModal(type) {
+  const modal = document.getElementById("policyModal");
+  const title = document.getElementById("modalTitle");
+  const body = document.getElementById("modalBody");
+  if (type === "privacy") {
+    title.textContent = "Squishel Privacy Policy";
+    body.innerHTML = `<p><strong>100% Client-Side Image Security:</strong> Squishel processes every image exclusively within your web browser using local HTML5 Canvas technology. Your images and personal data are never uploaded, transmitted, or stored on any server.</p><p style="margin-top:0.75rem;"><strong>Cookies &amp; Advertising:</strong> To keep this service free with unlimited lifetime usage, we may display advertisements or use privacy-respecting analytics. Third-party ad vendors may use cookies to serve relevant ads based on prior visits. You can manage or disable cookies anytime in your browser settings.</p>`;
+  } else {
+    title.textContent = "Squishel Terms of Use";
+    body.innerHTML = `<p>Squishel, a product of SANKHA - A Technology Company, is provided free of charge for unlimited personal, educational, and commercial use. Because all processing happens on your local hardware, performance depends on your device's available memory. Always retain backups of original master images when needed.</p>`;
+  }
+  modal.classList.remove("hidden");
+}
+
+function closeModal(e) {
+  if (e.target.id === "policyModal") document.getElementById("policyModal").classList.add("hidden");
+}
+</script>
+</body>
+</html>
