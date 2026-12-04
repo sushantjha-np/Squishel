@@ -3,28 +3,65 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Squishel | World's Best Free Unlimited Image Compressor (No Size Limits)</title>
-<meta name="description" content="Squishel is the world's most secure, free, and unlimited image compressor. Compress PNG, JPG, and WebP images locally in your browser with zero quality loss. No file size limits, no server uploads. A product of SANKHA." />
-<meta name="keywords" content="free image compressor, unlimited image compressor, compress png, compress jpg, compress webp, browser image compressor, secure image optimizer, reduce image size without losing quality, Squishel, SANKHA, no server upload image compressor" />
+<title>Free Online Image Compressor &amp; Photo Resizer | Squishel</title>
+<meta name="description" content="Compress and resize JPG, JPEG, PNG and WebP images online with Squishel. Adjust image quality, set a target file size, compare results and download optimized images." />
 <meta name="author" content="SANKHA - A Technology Company" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="application-name" content="Squishel" />
 <link rel="canonical" href="https://squishel.com/" />
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-fav.png" />
 
-<!-- Open Graph / Facebook -->
+<!-- Open Graph -->
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Squishel" />
 <meta property="og:url" content="https://squishel.com/" />
-<meta property="og:title" content="Squishel | World's Best Free Unlimited Image Compressor" />
-<meta property="og:description" content="Compress PNG, JPG, and WebP images locally with zero quality loss. No file size limits, no server uploads. 100% private and secure. A product of SANKHA." />
-<meta property="og:image" content="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png?token=GHSAT0AAAAAAES4VBUTOGL2BUTG2BW36ZVU2YRE3DA" />
+<meta property="og:title" content="Free Online Image Compressor &amp; Photo Resizer | Squishel" />
+<meta property="og:description" content="Compress and resize JPG, JPEG, PNG and WebP images in your browser. Adjust quality, set an optional target size and preview your results before downloading." />
+<meta property="og:image" content="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png" />
+<meta property="og:image:alt" content="Squishel image compressor and photo resizer logo" />
+<meta property="og:locale" content="en_US" />
 
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content="https://squishel.com/" />
-<meta property="twitter:title" content="Squishel | World's Best Free Unlimited Image Compressor" />
-<meta property="twitter:description" content="Compress PNG, JPG, and WebP images locally with zero quality loss. No file size limits, no server uploads. 100% private and secure." />
-<meta property="twitter:image" content="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png?token=GHSAT0AAAAAAES4VBUTOGL2BUTG2BW36ZVU2YRE3DA" />
+<!-- X / Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content="https://squishel.com/" />
+<meta name="twitter:title" content="Free Online Image Compressor &amp; Photo Resizer | Squishel" />
+<meta name="twitter:description" content="Compress and resize JPG, JPEG, PNG and WebP images in your browser. Adjust quality, set an optional target size and preview your results before downloading." />
+<meta name="twitter:image" content="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png" />
+<meta name="twitter:image:alt" content="Squishel image compressor and photo resizer logo" />
 
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-fav.png?token=GHSAT0AAAAAAES4VBUSM3REZAGLRBB2TZA22YREBZA" />
+<!-- Structured data: describes the real features available on this page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://squishel.com/#webapplication",
+  "name": "Squishel",
+  "url": "https://squishel.com/",
+  "description": "A free browser-based image compressor and photo resizer for JPG, JPEG, PNG and WebP images, with adjustable quality, optional target file size, dimension controls and before-and-after preview.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any operating system with a modern web browser",
+  "browserRequirements": "JavaScript and HTML5 Canvas support",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "featureList": [
+    "Compress JPG and JPEG images",
+    "Optimize PNG images",
+    "Compress WebP images",
+    "Resize photos by percentage or custom width",
+    "Set an optional target file size in KB or MB",
+    "Compare original and optimized images",
+    "Process images locally in the browser",
+    "Process multiple images in one session"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "SANKHA - A Technology Company",
+    "url": "https://sankha.jhasushant.com.np"
+  }
+}
+</script>
 
 <style>
 :root {
@@ -55,10 +92,10 @@ body {
 
 /* Header */
 header {
-  background: linear-gradient(135deg, #fff5f5 0%, #ffffff 60%, #fff7ed 100%);
-  border-bottom: 1px solid var(--red-border);
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
   text-align: center;
-  padding: 2.5rem 1.25rem 2.25rem;
+  padding: 1.1rem 1.25rem;
 }
 .trust-pill {
   display: inline-flex;
@@ -77,17 +114,18 @@ header {
 .header-logo-wrap {
   display: flex;
   justify-content: center;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0;
 }
 .header-logo {
-  width: 88px;
-  height: 88px;
+  width: 160px;
+  height: 80px;
   object-fit: contain;
-  border-radius: 18px;
-  box-shadow: 0 8px 22px rgba(220, 38, 38, 0.18);
-  background: #ffffff;
-  padding: 6px;
-  border: 1px solid var(--red-border);
+  display: block;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+  border: 0;
 }
 header h1 {
   font-size: clamp(2rem, 4vw, 3rem);
@@ -399,8 +437,8 @@ LIVE BEFORE & AFTER FULL-VIEWPORT IMAGE PREVIEW MODAL (MAX IMAGE SPACE)
   min-width: 0;
 }
 .preview-modal-logo {
-  width: 34px;
-  height: 34px;
+  width: 56px;
+  height: 28px;
   object-fit: contain;
   border-radius: 8px;
   background: #ffffff;
@@ -851,6 +889,36 @@ LIVE BEFORE & AFTER FULL-VIEWPORT IMAGE PREVIEW MODAL (MAX IMAGE SPACE)
 }
 .close-btn:hover { color: var(--primary-red); }
 
+
+.preview-modal-header .close-btn {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #ffffff;
+  font-size: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-back-btn {
+  min-width: 112px;
+  min-height: 46px;
+  padding: 0.7rem 1.2rem;
+  border: 1.5px solid var(--primary-red);
+  border-radius: 9px;
+  background: var(--red-tint);
+  color: var(--deep-red);
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+.preview-back-btn:hover {
+  color: #ffffff;
+  background: var(--deep-red);
+  border-color: var(--deep-red);
+}
+
 /* SEO Value Highlights Section */
 .seo-section {
   margin-top: 3rem;
@@ -860,7 +928,15 @@ LIVE BEFORE & AFTER FULL-VIEWPORT IMAGE PREVIEW MODAL (MAX IMAGE SPACE)
   padding: 2.5rem;
   box-shadow: var(--shadow-sm);
 }
-.seo-section h2 { color: var(--primary-red); font-size: 1.6rem; font-weight: 800; margin-bottom: 0.75rem; }
+.seo-main-heading {
+  color: var(--text-main);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  line-height: 1.25;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.85rem;
+}
+.seo-section h2 { color: var(--primary-red); font-size: 1.35rem; font-weight: 800; margin: 1.8rem 0 1rem; }
 .seo-lead { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.85rem; line-height: 1.7; }
 .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
 .highlight-card {
@@ -1056,18 +1132,125 @@ footer {
   .preview-modal-logo { width: 28px; height: 28px; }
   .preview-modal-brand-text { font-size: 0.85rem; }
   .preview-floating-btn { width: 32px; height: 32px; }
-  .header-logo { width: 72px; height: 72px; }
+  .header-logo { width: 140px; height: 70px; }
 }
+
+/* Mobile-first interaction refinements */
+@media (max-width: 780px) {
+  header { padding: 0.8rem 1rem; }
+  .header-logo { width: 140px; height: 70px; }
+
+  .container { margin: 1rem auto 2rem; padding: 0 0.75rem; }
+  .tool-card { padding: 1rem; border-radius: 13px; }
+  .dropzone { padding: 2rem 1rem; }
+  .dropzone h2 { font-size: 1.18rem; }
+  .dropzone p { font-size: 0.9rem; margin-bottom: 1rem; }
+  .btn-primary { width: 100%; min-height: 48px; }
+  .initial-settings { grid-template-columns: 1fr; gap: 0.95rem; margin-top: 1.1rem; padding-top: 1.1rem; }
+  .control-group label { font-size: 0.9rem; }
+  input[type="number"], select { min-height: 42px; font-size: 16px; }
+
+  .workspace-topbar { align-items: stretch; gap: 0.8rem; }
+  .workspace-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.55rem;
+  }
+  .workspace-actions button { min-height: 46px; justify-content: center; padding: 0.65rem 0.55rem; }
+  .workspace-actions .btn-clear { grid-column: 1 / -1; }
+  .file-item { padding: 0.75rem; }
+  .file-main-row { grid-template-columns: 52px minmax(0, 1fr); gap: 0.7rem; }
+  .file-thumb-wrap { width: 52px; height: 52px; }
+  .file-stem-text { max-width: 100%; }
+  .file-card-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) 44px minmax(0, 1fr) 44px;
+    gap: 0.4rem;
+    align-items: stretch;
+    padding-top: 0.6rem;
+  }
+  .file-card-actions > * { min-width: 0; min-height: 44px; }
+  .btn-preview, .btn-download { height: auto; min-height: 44px; justify-content: center; padding: 0 0.45rem; }
+  .btn-gear, .btn-remove-item { width: 44px; height: 44px; }
+  .item-settings-drawer { grid-template-columns: 1fr; gap: 0.8rem; padding: 0.85rem; }
+  .mini-control { flex-wrap: wrap; }
+  .mini-control label { min-width: 88px; }
+  .mini-control input[type="range"] { min-width: 90px; }
+
+  .preview-modal-card {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    padding: 0.55rem;
+    gap: 0.45rem;
+    overflow-y: auto;
+  }
+  .preview-modal-header { align-items: center; flex-wrap: wrap; gap: 0.45rem; }
+  .preview-modal-logo-wrap { min-width: 36px; }
+  .preview-modal-logo { width: 46px; height: 23px; }
+  .preview-header-tools { flex: 1 1 100%; width: 100%; justify-content: space-between; gap: 0.35rem; }
+  .preview-mode-switch { flex: 1 1 100%; order: 3; display: flex; }
+  .btn-mode-tab { flex: 1; min-height: 40px; padding: 0.45rem 0.35rem; }
+  .zoom-control-bar { flex: 1 1 auto; justify-content: center; min-height: 42px; }
+  .btn-zoom { min-width: 38px; height: 38px; }
+  .zoom-preset-select { min-height: 38px !important; }
+  .btn-fullscreen { min-height: 42px; padding: 0 0.55rem; }
+  .preview-modal-header .close-btn { min-height: 42px; }
+  .preview-stage { flex: 1 1 34vh; min-height: 210px; padding: 0.25rem; }
+  .side-by-side-grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 0.3rem; }
+  .compare-pane { min-height: 96px; padding: 0.25rem; }
+  .pane-badge { font-size: 0.66rem; }
+  .preview-floating-actions { bottom: 8px; right: 8px; }
+  .preview-floating-btn { width: 44px; height: 44px; }
+  .preview-controls-grid { grid-template-columns: 1fr; gap: 0.7rem; padding: 0.75rem; }
+  .preview-ctrl-box label { font-size: 0.86rem; }
+  .preview-ctrl-box select, .preview-ctrl-box input[type="number"] { min-height: 42px; font-size: 16px; }
+  .preview-output-size { font-size: 0.8rem; min-width: 76px; }
+  .preview-modal-footer { align-items: stretch; flex-direction: column; }
+  .preview-modal-footer > div { display: flex; width: 100%; gap: 0.55rem; }
+  .preview-modal-footer > div > button,
+  .preview-modal-footer > div > a { flex: 1; min-height: 46px; justify-content: center; }
+  .preview-back-btn { min-width: 0; }
+  #previewModalNote { font-size: 0.72rem !important; }
+
+  .seo-section, .faq-section { padding: 1.15rem; margin-top: 1.25rem; }
+  .seo-main-heading { font-size: 1.45rem; }
+  .seo-section h2, .faq-section h2 { font-size: 1.25rem; }
+  .seo-lead { font-size: 0.96rem; margin-bottom: 1.2rem; }
+  .highlights-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+  .highlight-card { padding: 1rem; }
+  details.faq-item summary { padding: 0.95rem; font-size: 0.94rem; }
+  details.faq-item p { padding: 0 0.95rem 1rem; font-size: 0.9rem; }
+  footer { padding: 2rem 1rem 2.5rem; }
+  .sankha-brand-box { max-width: 100%; padding: 1rem; }
+  .sankha-brand-link { flex-wrap: wrap; justify-content: center; font-size: 0.95rem; }
+  .footer-links a { display: inline-block; margin: 0.35rem 0.5rem; }
+}
+
+@media (max-width: 420px) {
+  .tool-card { padding: 0.8rem; }
+  .dropzone { padding: 1.6rem 0.75rem; }
+  .workspace-actions { grid-template-columns: 1fr 1fr; }
+  .workspace-actions button { font-size: 0.82rem; }
+  .file-card-actions { grid-template-columns: minmax(0, 1.15fr) 42px minmax(0, 1fr) 42px; gap: 0.3rem; }
+  .file-card-actions > * { font-size: 0.78rem; }
+  .btn-gear, .btn-remove-item { width: 42px; height: 44px; }
+  .preview-modal-card { padding: 0.4rem; }
+  .preview-header-tools { gap: 0.25rem; }
+  .btn-fullscreen { font-size: 0.72rem; }
+  .preview-stage { min-height: 190px; }
+  .preview-controls-grid { padding: 0.6rem; }
+}
+
 </style>
 </head>
 <body>
-<header>
-  <div class="trust-pill">🔒 World's Most Secure • 100% Private Browser Processing • Zero Server Uploads</div>
+<header aria-label="Squishel">
   <div class="header-logo-wrap">
-    <img class="header-logo" src="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png?token=GHSAT0AAAAAAES4VBUTOGL2BUTG2BW36ZVU2YRE3DA" alt="Squishel Logo" onerror="this.style.display='none'" />
+    <img class="header-logo" src="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png" alt="Squishel" width="88" height="88" fetchpriority="high" decoding="async" />
   </div>
-  <h1>Squishel</h1>
-  <p>The world's best free, unlimited quota &amp; size image compressor. Achieve TinyPNG-grade perceptual compression with zero quality loss, entirely in your browser. No file size limits. No server uploads.</p>
 </header>
 
 <main class="container">
@@ -1084,13 +1267,13 @@ footer {
           </svg>
         </div>
         <h2>Drop Your Images Here</h2>
-        <p>Select one or multiple JPG, PNG &amp; WebP files • Smart Perceptual Engine • Unlimited lifetime usage</p>
+        <p>Select one or multiple JPG, PNG or WebP images</p>
         <button type="button" class="btn-primary" id="selectBtn">Select Images to Compress</button>
       </div>
       
       <div class="initial-settings">
         <div class="control-group">
-          <label for="defaultQualityRange">Smart Quality <span id="defaultQualityValue">85% (Best Size/Quality Ratio)</span></label>
+          <label for="defaultQualityRange">Image Quality <span id="defaultQualityValue">85% (Recommended)</span></label>
           <input type="range" id="defaultQualityRange" min="5" max="100" value="85" />
         </div>
         <div class="control-group">
@@ -1117,7 +1300,7 @@ footer {
             <span class="spinner" id="processingSpinner"></span>
             <span id="workspaceHeadingText">Processing Images...</span>
           </h2>
-          <p id="workspaceSubtext">All processing runs 100% locally in your browser. Zero server uploads.</p>
+          <p id="workspaceSubtext">Adjust settings, preview your results and download optimized images.</p>
         </div>
         <div class="workspace-actions">
           <button type="button" class="btn-upload-more" id="uploadMoreBtn" title="Upload more images to compress">
@@ -1146,62 +1329,64 @@ footer {
     </div>
   </section>
 
-  <section class="seo-section" aria-labelledby="why-squishel-heading">
-    <h2 id="why-squishel-heading">Why Squishel is the World's Best Free Image Compressor</h2>
+  <section class="seo-section" aria-labelledby="squishel-main-heading">
+    <h1 class="seo-main-heading" id="squishel-main-heading">Free Online Image Compressor &amp; Photo Resizer</h1>
     <p class="seo-lead">
-      Squishel is engineered for professionals who demand perfection. Whether you are optimizing website Core Web Vitals, shrinking high-resolution photography portfolios, or bypassing strict KB/MB upload limits on portals, Squishel delivers sharp, artifact-free results. As the <strong>most secure image compression tool in the world</strong>, your files are processed 100% locally in your browser. Zero server uploads mean absolute privacy.
+      Squishel is a free, browser-based image compressor and photo resizer for reducing the file size and dimensions of JPG, JPEG, PNG and WebP images. Adjust image quality, resize photos by percentage or custom width, and set an optional target file size in KB or MB. Use it as an online photo compressor, image size reducer or image optimizer for website images, online forms, email attachments and everyday photo workflows. Image processing takes place locally in your browser; the compression workflow does not upload your selected images to a Squishel processing server. Results depend on the original image, selected format, quality, dimensions and your device.
     </p>
+    <h2>Image compression and resizing features</h2>
     <div class="highlights-grid">
       <article class="highlight-card">
-        <h3>🏆 Unmatched Quality Preservation</h3>
-        <p>Our advanced perceptual quantization engine analyzes every pixel to find the absolute lowest file size while maintaining maximum original visual quality. It mimics TinyPNG-grade smart compression for PNG, JPEG, and WebP formats.</p>
+        <h3>Format-aware image compression</h3>
+        <p>Compress JPG and JPEG photos, optimize PNG images, and reduce WebP image file sizes. Choose a quality level and review the output because the amount of compression varies by image and format.</p>
       </article>
       <article class="highlight-card">
-        <h3>♾️ Truly Free & Unlimited</h3>
-        <p>No quotas, no daily limits, and no maximum file size restrictions. Compress 1 image or 1,000 images simultaneously. Squishel is completely free forever, powered by your device's local processing power.</p>
+        <h3>Photo resizing and target file size</h3>
+        <p>Resize an image by percentage, choose a maximum width, or enter a custom width in pixels. Set an optional target size in KB or MB; the tool makes a best effort, but the exact target can depend on the source image.</p>
       </article>
       <article class="highlight-card">
-        <h3>🔒 The World's Most Secure Tool</h3>
-        <p>Your privacy is non-negotiable. Unlike other online compressors, Squishel never uploads, stores, or transmits your images to any external server. All processing happens securely within your browser's memory and is instantly wiped when you close the tab.</p>
+        <h3>Local, browser-based processing</h3>
+        <p>Your selected images are decoded, resized and compressed in your browser. The image-compression workflow does not send the files to a Squishel upload server, helping you keep personal and work images on your device while processing.</p>
       </article>
       <article class="highlight-card">
-        <h3>🔍 Live Before & After Zoom Preview</h3>
-        <p>Verify the quality yourself. Use our interactive split-slider or side-by-side comparison with up to 400% synchronized zoom. Inspect every detail in full-screen mode before you download.</p>
+        <h3>Before-and-after preview and batch workflow</h3>
+        <p>Compare the original and optimized image side by side or with the split slider. Upload multiple images in one session, adjust each image, and download individual results or a ZIP archive.</p>
       </article>
     </div>
   </section>
 
   <section class="faq-section" aria-labelledby="faq-heading">
-    <h2 id="faq-heading">Frequently Asked Questions (FAQs)</h2>
+    <h2 id="faq-heading">Image Compressor &amp; Photo Resizer FAQs</h2>
     <div class="faq-list">
       <details class="faq-item" open>
-        <summary>How does Squishel compress images without losing quality?</summary>
-        <p>Squishel utilizes an advanced, browser-native perceptual compression engine. For PNGs, it applies smart color quantization and optional dithering to reduce file size by up to 80% while preserving alpha transparency. For JPEGs and WebPs, it uses optimized encoding matrices that discard imperceptible visual data, ensuring the lowest possible file size with maximum original quality retention.</p>
+        <summary>How do I compress an image online with Squishel?</summary>
+        <p>Select one or more images, choose a quality setting, and optionally set a target file size or output width. Squishel processes the selected images in your browser and shows the resulting file size so you can compare the original and optimized versions before downloading.</p>
       </details>
       <details class="faq-item">
-        <summary>Is Squishel really free with no file size limits?</summary>
-        <p>Yes. Squishel is 100% free with unlimited quota and no file size limits. Because the compression happens locally on your device using Web APIs, there are no server bandwidth costs for us to pass on to you.</p>
+        <summary>Which image formats can I compress?</summary>
+        <p>Squishel is designed for JPG, JPEG, PNG and WebP image workflows. Image decoding depends on browser support. The available output formats are JPG, PNG and WebP; unsupported or unreadable files are reported in the image list.</p>
       </details>
       <details class="faq-item">
-        <summary>Is my data safe? Does Squishel upload my images to a server?</summary>
-        <p>Absolutely not. Squishel is the most secure image compressor in the world. Your images never leave your device. There are zero server uploads, zero cloud storage, and zero data transmission. Your files exist only in your browser's temporary memory and are permanently deleted the moment you close or refresh the page.</p>
+        <summary>Can I resize a photo as well as compress it?</summary>
+        <p>Yes. You can keep the original dimensions, reduce the dimensions to 75% or 50%, select a maximum width, or enter a custom width in pixels. The height is adjusted proportionally to preserve the image's aspect ratio.</p>
       </details>
       <details class="faq-item">
-        <summary>Can I set a specific target file size (e.g., under 200KB)?</summary>
-        <p>Yes! Squishel features a unique "Targeted Size" solver. You can specify an exact KB or MB limit for any image, and our algorithm will automatically find the highest possible quality setting that fits your exact size requirement.</p>
+        <summary>Can I reduce an image to a specific size in KB or MB?</summary>
+        <p>You can enter an optional target size in KB or MB. Squishel attempts to meet that target by adjusting encoding settings and, when needed, image dimensions. Some images cannot reach the exact requested size while retaining the selected settings, so the tool reports the closest result it can produce.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Are my images uploaded to a server?</summary>
+        <p>No. The image decoding, resizing and compression functions in this page run locally in your browser. The selected image files are not uploaded to a Squishel processing server. Processing speed and the largest practical image size depend on your browser, device memory and available resources.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will image compression always reduce the file size?</summary>
+        <p>Not always. An image may already be optimized, or a chosen output format and quality setting may produce a file that is similar in size or larger. Squishel shows the actual output size so you can check the result before downloading.</p>
       </details>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="squishel-brand-box">
-    <a class="squishel-brand-link" href="/" target="_blank" rel="noopener noreferrer">
-      <img class="squishel-brand-logo" src="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png?token=GHSAT0AAAAAAES4VBUTOGL2BUTG2BW36ZVU2YRE3DA" alt="Squishel Logo" onerror="this.style.display='none'" />
-      <span class="squishel-brand-title">Squishel</span>
-    </a>
-    <div class="squishel-slogan">"The World's Most Secure, Free & Unlimited Image Compressor"</div>
-  </div>
   <div class="sankha-brand-box">
     <a class="sankha-brand-link" href="https://sankha.jhasushant.com.np" target="_blank" rel="noopener noreferrer">
       <img class="sankha-brand-logo" src="https://raw.githubusercontent.com/sushantjha-np/SANKHA/refs/heads/main/Sankha-Icon.png" alt="SANKHA - A Technology Company Logo" onerror="this.style.display='none'" />
@@ -1212,7 +1397,7 @@ footer {
   <div class="product-of-line">
     <strong>Squishel</strong> is a proud product of <strong>SANKHA - A Technology Company</strong>
   </div>
-  <p>&copy; <span id="year"></span> Squishel by SANKHA. 100% Client-Side Processing & Zero Server Uploads.</p>
+  <p>&copy; <span id="year"></span> Squishel by SANKHA. All rights reserved.</p>
   <div class="footer-links">
     <a href="#privacy" onclick="openModal('privacy'); return false;">Privacy Policy</a>
     <a href="#terms" onclick="openModal('terms'); return false;">Terms of Use</a>
@@ -1224,8 +1409,8 @@ footer {
   <div class="preview-modal-card" onclick="event.stopPropagation()">
     <div class="preview-modal-header">
       <div class="preview-modal-logo-wrap">
-        <img class="preview-modal-logo" src="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png?token=GHSAT0AAAAAAES4VBUTOGL2BUTG2BW36ZVU2YRE3DA" alt="Squishel" onerror="this.style.display='none'" />
-        <span class="preview-modal-brand-text">Squishel Preview</span>
+        <img class="preview-modal-logo" src="https://raw.githubusercontent.com/sushantjha-np/Squishel/refs/heads/main/Squishel-logo.png" alt="Squishel" onerror="this.style.display='none'" />
+        
       </div>
       <div class="preview-header-tools">
         <div class="preview-mode-switch" role="tablist" aria-label="Before and After preview mode">
@@ -1342,7 +1527,7 @@ footer {
     <div class="preview-modal-footer">
       <span id="previewModalNote" style="font-size: 0.78rem; color: var(--text-muted);"></span>
       <div style="display: flex; gap: 0.5rem; align-items: center;">
-        <button type="button" class="btn-clear" onclick="closePreviewModal()">Close</button>
+        <button type="button" class="btn-clear preview-back-btn" aria-label="Close image preview and return to images" onclick="closePreviewModal()">← Back</button>
         <a id="previewModalDownload" class="btn-download" href="#" download="">Download Image</a>
       </div>
     </div>
@@ -1443,7 +1628,7 @@ function normalizeExt(ext) {
 
 defaultQualityRange.addEventListener("input", () => {
   const val = parseInt(defaultQualityRange.value, 10);
-  defaultQualityValue.textContent = val >= 80 && val <= 90 ? `${val}% (Best Size/Quality Ratio)` : `${val}%`;
+  defaultQualityValue.textContent = val >= 80 && val <= 90 ? `${val}% (Recommended)` : `${val}%`;
 });
 
 function openFilePicker() {
@@ -2537,10 +2722,10 @@ function openModal(type) {
   const body = document.getElementById("modalBody");
   if (type === "privacy") {
     title.textContent = "Squishel Privacy Policy";
-    body.innerHTML = `<p><strong>100% Client-Side Image Security:</strong> Squishel processes every image exclusively within your web browser using local HTML5 Canvas technology. Your images and personal data are never uploaded, transmitted, or stored on any server.</p><p style="margin-top:0.75rem;"><strong>Cookies &amp; Advertising:</strong> To keep this service free with unlimited lifetime usage, we may display advertisements or use privacy-respecting analytics. Third-party ad vendors may use cookies to serve relevant ads based on prior visits. You can manage or disable cookies anytime in your browser settings.</p>`;
+    body.innerHTML = `<p><strong>100% Client-Side Image Security:</strong> Squishel processes every image exclusively within your web browser using local HTML5 Canvas technology. Your images and personal data are never uploaded, transmitted, or stored on any server.</p><p style="margin-top:0.75rem;"><strong>Cookies &amp; Advertising:</strong> To support this free service, we may display advertisements or use privacy-respecting analytics. Third-party ad vendors may use cookies to serve relevant ads based on prior visits. You can manage or disable cookies anytime in your browser settings.</p>`;
   } else {
     title.textContent = "Squishel Terms of Use";
-    body.innerHTML = `<p>Squishel, a product of SANKHA - A Technology Company, is provided free of charge for unlimited personal, educational, and commercial use. Because all processing happens on your local hardware, performance depends on your device's available memory. Always retain backups of original master images when needed.</p>`;
+    body.innerHTML = `<p>Squishel, a product of SANKHA - A Technology Company, is provided free of charge for personal, educational, and commercial use. Because all processing happens on your local hardware, performance depends on your device's available memory. Always retain backups of original master images when needed.</p>`;
   }
   modal.classList.remove("hidden");
 }
